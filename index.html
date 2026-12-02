@@ -30,9 +30,18 @@
       inset: 0;
       z-index: 0;
       background-color: var(--default-bg);
-      background-image: url("bg.png");
       background-size: cover;
       background-position: center;
+      transition: opacity 1s ease;
+    }
+
+    #bg-back {
+      z-index: 0;
+    }
+
+    #bg-front {
+      z-index: 1;
+      opacity: 1;
     }
 
     .frame-line {
@@ -94,7 +103,8 @@
 </head>
 <body>
 
-  <div class="bg-layer"></div>
+  <div class="bg-layer" id="bg-back"></div>
+  <div class="bg-layer" id="bg-front"></div>
   <div class="frame-line"></div>
 
   <div class="center-stage">
@@ -105,5 +115,37 @@
     </div>
   </div>
 
+  <script>
+    const bgImages = [
+      "bg1.png",
+      "bg2.png",
+      "bg3.png"
+    ];
+
+    const bgBack = document.getElementById("bg-back");
+    const bgFront = document.getElementById("bg-front");
+    let currentIndex = 0;
+
+    if (bgImages.length > 0) {
+      bgFront.style.backgroundImage = `url("${bgImages[0]}")`;
+    }
+
+    if (bgImages.length > 1) {
+      setInterval(() => {
+        const nextIndex = (currentIndex + 1) % bgImages.length;
+        bgBack.style.backgroundImage = `url("${bgImages[nextIndex]}")`;
+        bgFront.style.opacity = "0";
+
+        setTimeout(() => {
+          bgFront.style.transition = "none";
+          bgFront.style.backgroundImage = `url("${bgImages[nextIndex]}")`;
+          bgFront.style.opacity = "1";
+          void bgFront.offsetWidth;
+          bgFront.style.transition = "opacity 1s ease";
+          currentIndex = nextIndex;
+        }, 1000);
+      }, 5000);
+    }
+  </script>
 </body>
 </html>
