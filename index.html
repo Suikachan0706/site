@@ -30,18 +30,9 @@
       inset: 0;
       z-index: 0;
       background-color: var(--default-bg);
+      background-image: url("bg.png");
       background-size: cover;
       background-position: center;
-      transition: opacity 1s ease;
-    }
-
-    #bg-back {
-      z-index: 0;
-    }
-
-    #bg-front {
-      z-index: 1;
-      opacity: 1;
     }
 
     .frame-line {
@@ -75,6 +66,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
@@ -87,6 +79,7 @@
     }
 
     .icon-inner {
+      position: relative;
       width: 82%;
       height: 82%;
       display: flex;
@@ -95,55 +88,68 @@
     }
 
     .icon-inner img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: contain;
+      transition: opacity 0.6s ease;
+    }
+
+    #icon-back {
+      z-index: 1;
+      opacity: 1;
+    }
+
+    #icon-front {
+      z-index: 2;
+      opacity: 1;
     }
   </style>
 </head>
 <body>
 
-  <div class="bg-layer" id="bg-back"></div>
-  <div class="bg-layer" id="bg-front"></div>
+  <div class="bg-layer"></div>
   <div class="frame-line"></div>
 
   <div class="center-stage">
     <div class="icon-circle">
       <div class="icon-inner">
-        <img src="icon.png" alt="">
+        <img id="icon-back" alt="">
+        <img id="icon-front" alt="">
       </div>
     </div>
   </div>
 
   <script>
-    const bgImages = [
-      "bg1.png",
-      "bg2.png",
-      "bg3.png"
+    const iconImages = [
+      "icon1.png",
+      "icon2.png",
+      "icon3.png"
     ];
 
-    const bgBack = document.getElementById("bg-back");
-    const bgFront = document.getElementById("bg-front");
+    const iconBack = document.getElementById("icon-back");
+    const iconFront = document.getElementById("icon-front");
     let currentIndex = 0;
 
-    if (bgImages.length > 0) {
-      bgFront.style.backgroundImage = `url("${bgImages[0]}")`;
+    if (iconImages.length > 0) {
+      iconFront.src = iconImages[0];
     }
 
-    if (bgImages.length > 1) {
+    if (iconImages.length > 1) {
       setInterval(() => {
-        const nextIndex = (currentIndex + 1) % bgImages.length;
-        bgBack.style.backgroundImage = `url("${bgImages[nextIndex]}")`;
-        bgFront.style.opacity = "0";
+        const nextIndex = (currentIndex + 1) % iconImages.length;
+        iconBack.src = iconImages[nextIndex];
+        iconFront.style.opacity = "0";
 
         setTimeout(() => {
-          bgFront.style.transition = "none";
-          bgFront.style.backgroundImage = `url("${bgImages[nextIndex]}")`;
-          bgFront.style.opacity = "1";
-          void bgFront.offsetWidth;
-          bgFront.style.transition = "opacity 1s ease";
+          iconFront.style.transition = "none";
+          iconFront.src = iconImages[nextIndex];
+          iconFront.style.opacity = "1";
+          void iconFront.offsetWidth;
+          iconFront.style.transition = "opacity 0.6s ease";
           currentIndex = nextIndex;
-        }, 1000);
+        }, 600);
       }, 5000);
     }
   </script>
