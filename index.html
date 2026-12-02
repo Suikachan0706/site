@@ -8,6 +8,8 @@
     :root {
       --neon-green: #00ff00;
       --default-bg: #f6f4ef;
+      --header-height: 56px;
+      --frame-gap: 20px;
     }
 
     * {
@@ -20,14 +22,147 @@
       width: 100vw;
       height: 100vh;
       overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
       background-color: var(--neon-green);
       position: relative;
       user-select: none;
     }
 
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background-color: #ffffff;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #1c1c1c;
+    }
+
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: #111315;
+      border: 2px solid var(--neon-green);
+      color: var(--neon-green);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #1c1c1c;
+    }
+
+    .hamburger-btn {
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background-color: #1c1c1c;
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .hamburger-btn.open span:nth-child(1) {
+      transform: translateY(7.5px) rotate(45deg);
+    }
+
+    .hamburger-btn.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger-btn.open span:nth-child(3) {
+      transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: var(--header-height) 0 0 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 15;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-menu {
+      position: fixed;
+      top: var(--header-height);
+      right: 0;
+      bottom: 0;
+      width: min(72vw, 260px);
+      background-color: #ffffff;
+      border-left: 1px solid rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 18;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+    }
+
+    .drawer-menu.open {
+      transform: translateX(0);
+    }
+
+    .drawer-menu a {
+      text-decoration: none;
+      color: #1c1c1c;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .drawer-menu a:hover {
+      background-color: rgba(0, 255, 0, 0.18);
+    }
+
     .bg-layer {
       position: fixed;
-      inset: 20px;
+      top: calc(var(--header-height) + var(--frame-gap));
+      left: var(--frame-gap);
+      right: var(--frame-gap);
+      bottom: var(--frame-gap);
       z-index: 0;
       background-color: var(--default-bg);
       background-image: url("bg.png");
@@ -38,7 +173,10 @@
 
     .frame-line {
       position: fixed;
-      inset: 20px;
+      top: calc(var(--header-height) + var(--frame-gap));
+      left: var(--frame-gap);
+      right: var(--frame-gap);
+      bottom: var(--frame-gap);
       border: 1px solid rgba(28, 28, 28, 0.25);
       z-index: 2;
       pointer-events: none;
@@ -46,7 +184,10 @@
 
     .center-stage {
       position: fixed;
-      inset: 20px;
+      top: calc(var(--header-height) + var(--frame-gap));
+      left: var(--frame-gap);
+      right: var(--frame-gap);
+      bottom: var(--frame-gap);
       z-index: 3;
       display: flex;
       align-items: center;
@@ -54,8 +195,8 @@
     }
 
     .icon-circle {
-      width: min(72vw, 400px);
-      height: min(72vw, 400px);
+      width: min(68vw, 380px);
+      height: min(68vw, 380px);
       border-radius: 50%;
       border: clamp(10px, 2.4vw, 14px) solid var(--neon-green);
       box-shadow:
@@ -104,6 +245,26 @@
 </head>
 <body>
 
+  <header class="top-header">
+    <a href="#" class="brand">
+      <div class="brand-badge">MY</div>
+      <span class="brand-name">サイト名</span>
+    </a>
+    <button class="hamburger-btn" id="hamburger-btn" aria-label="メニュー">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <nav class="drawer-menu" id="drawer-menu">
+    <a href="#">ホーム</a>
+    <a href="#">プロフィール</a>
+    <a href="#">作品一覧</a>
+    <a href="#">リンク</a>
+  </nav>
+
   <div class="bg-layer"></div>
   <div class="frame-line"></div>
 
@@ -147,6 +308,19 @@
         }, 600);
       }, 5000);
     }
+
+    const hamburgerBtn = document.getElementById("hamburger-btn");
+    const drawerMenu = document.getElementById("drawer-menu");
+    const drawerBackdrop = document.getElementById("drawer-backdrop");
+
+    function toggleMenu() {
+      hamburgerBtn.classList.toggle("open");
+      drawerMenu.classList.toggle("open");
+      drawerBackdrop.classList.toggle("open");
+    }
+
+    hamburgerBtn.addEventListener("click", toggleMenu);
+    drawerBackdrop.addEventListener("click", toggleMenu);
   </script>
 </body>
 </html>
