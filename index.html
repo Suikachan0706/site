@@ -7,8 +7,7 @@
   <style>
     :root {
       --neon-green: #00ff00;
-      --default-bg: #111315;
-      --panel-bg: rgba(18, 20, 24, 0.88);
+      --default-bg: #f6f4ef;
     }
 
     * {
@@ -21,30 +20,36 @@
       width: 100vw;
       height: 100vh;
       overflow: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--default-bg);
       position: relative;
       user-select: none;
     }
 
-    #bg-layer {
+    .bg-layer {
       position: fixed;
       inset: 0;
       z-index: 0;
       background-color: var(--default-bg);
+      background-image: url("bg.png");
       background-size: cover;
       background-position: center;
-      transition: background-image 0.3s ease;
+    }
+
+    .frame-line {
+      position: fixed;
+      inset: 20px;
+      border: 1px solid rgba(28, 28, 28, 0.25);
+      z-index: 2;
+      pointer-events: none;
     }
 
     .center-stage {
       position: fixed;
       inset: 0;
-      z-index: 2;
+      z-index: 3;
       display: flex;
       align-items: center;
       justify-content: center;
-      pointer-events: none;
     }
 
     .icon-circle {
@@ -61,9 +66,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-      pointer-events: auto;
-      cursor: pointer;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
@@ -87,214 +89,21 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      display: none;
-    }
-
-    .icon-circle.has-icon .icon-inner img {
-      display: block;
-    }
-
-    .icon-placeholder {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 2px dashed rgba(0, 0, 0, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: rgba(0, 0, 0, 0.35);
-      font-size: 1.2rem;
-    }
-
-    .icon-circle.has-icon .icon-placeholder {
-      display: none;
-    }
-
-    .toggle-btn {
-      position: fixed;
-      top: 24px;
-      right: 24px;
-      z-index: 10;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .toggle-btn:hover {
-      background: rgba(0, 255, 0, 0.2);
-      border-color: var(--neon-green);
-    }
-
-    .control-panel {
-      position: fixed;
-      top: 74px;
-      right: 24px;
-      z-index: 10;
-      width: 240px;
-      background: var(--panel-bg);
-      color: #fff;
-      border: 1px solid rgba(0, 255, 0, 0.5);
-      border-radius: 12px;
-      padding: 16px;
-      backdrop-filter: blur(10px);
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .control-panel.open {
-      display: flex;
-    }
-
-    .file-btn {
-      display: block;
-      text-align: center;
-      padding: 10px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 8px;
-      color: #fff;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .file-btn:hover {
-      background: rgba(0, 255, 0, 0.18);
-      border-color: var(--neon-green);
-    }
-
-    .reset-btn {
-      padding: 8px;
-      background: transparent;
-      border: 1px solid rgba(255, 100, 100, 0.45);
-      border-radius: 8px;
-      color: #ff9999;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .reset-btn:hover {
-      background: rgba(255, 80, 80, 0.18);
-    }
-
-    input[type="file"] {
-      display: none;
     }
   </style>
 </head>
 <body>
 
-  <div id="bg-layer"></div>
+  <div class="bg-layer"></div>
+  <div class="frame-line"></div>
 
   <div class="center-stage">
-    <div class="icon-circle" id="icon-circle">
+    <div class="icon-circle">
       <div class="icon-inner">
-        <img id="icon-img" alt="">
-        <div class="icon-placeholder">+</div>
+        <img src="icon.png" alt="">
       </div>
     </div>
   </div>
 
-  <button class="toggle-btn" id="toggle-panel" aria-label="設定">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="3"></circle>
-      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-    </svg>
-  </button>
-
-  <div class="control-panel" id="control-panel">
-    <label class="file-btn" for="icon-input">アイコン画像</label>
-    <input type="file" id="icon-input" accept="image/*">
-
-    <label class="file-btn" for="bg-input">背景画像</label>
-    <input type="file" id="bg-input" accept="image/*">
-
-    <button class="reset-btn" id="reset-btn">リセット</button>
-  </div>
-
-  <script>
-    const bgLayer = document.getElementById('bg-layer');
-    const iconCircle = document.getElementById('icon-circle');
-    const iconImg = document.getElementById('icon-img');
-    const iconInput = document.getElementById('icon-input');
-    const bgInput = document.getElementById('bg-input');
-    const togglePanel = document.getElementById('toggle-panel');
-    const controlPanel = document.getElementById('control-panel');
-    const resetBtn = document.getElementById('reset-btn');
-
-    const STORAGE_KEYS = {
-      icon: 'custom_site_icon',
-      bg: 'custom_site_bg'
-    };
-
-    function applyState() {
-      const savedIcon = localStorage.getItem(STORAGE_KEYS.icon);
-      const savedBg = localStorage.getItem(STORAGE_KEYS.bg);
-
-      if (savedIcon) {
-        iconImg.src = savedIcon;
-        iconCircle.classList.add('has-icon');
-      }
-
-      if (savedBg) {
-        bgLayer.style.backgroundImage = `url(${savedBg})`;
-      }
-    }
-
-    function readImageFile(file, callback) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => callback(e.target.result);
-      reader.readAsDataURL(file);
-    }
-
-    togglePanel.addEventListener('click', () => {
-      controlPanel.classList.toggle('open');
-    });
-
-    iconCircle.addEventListener('click', () => {
-      iconInput.click();
-    });
-
-    iconInput.addEventListener('change', (e) => {
-      readImageFile(e.target.files[0], (dataUrl) => {
-        iconImg.src = dataUrl;
-        iconCircle.classList.add('has-icon');
-        try {
-          localStorage.setItem(STORAGE_KEYS.icon, dataUrl);
-        } catch (err) {}
-      });
-    });
-
-    bgInput.addEventListener('change', (e) => {
-      readImageFile(e.target.files[0], (dataUrl) => {
-        bgLayer.style.backgroundImage = `url(${dataUrl})`;
-        try {
-          localStorage.setItem(STORAGE_KEYS.bg, dataUrl);
-        } catch (err) {}
-      });
-    });
-
-    resetBtn.addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEYS.icon);
-      localStorage.removeItem(STORAGE_KEYS.bg);
-      iconImg.removeAttribute('src');
-      iconCircle.classList.remove('has-icon');
-      bgLayer.style.backgroundImage = '';
-    });
-
-    applyState();
-  </script>
 </body>
 </html>
