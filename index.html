@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="20260307_102410_0000.png">
   <title>『生きた伝説「スイカ」Webサイト』</title>
   <style>
     :root {
@@ -25,7 +26,7 @@
     }
 
     html {
-      scroll-behavior: auto;
+      scroll-behavior: smooth;
     }
 
     body {
@@ -461,7 +462,7 @@
 <body>
 
   <header class="top-header">
-    <a href="#top" class="brand" id="brand-link">
+    <a href="#top" class="brand">
       <div class="brand-badge">
         <img src="無題582_20260307102346.png" alt="">
       </div>
@@ -495,7 +496,7 @@
         <div class="logo-track" id="logo-track"></div>
       </div>
 
-      <a href="#about" class="scroll-hint" id="scroll-hint">
+      <a href="#about" class="scroll-hint">
         SCROLL
         <span></span>
       </a>
@@ -646,129 +647,6 @@
           toggleMenu();
         }
       });
-    });
-
-    const heroSection = document.getElementById("top");
-    let virtualScroll = 0;
-    let isBoostScrolling = false;
-    let touchStartY = 0;
-    const boostTriggerPoint = 140;
-
-    function getTargetY() {
-      return Math.max(0, heroSection.offsetHeight - 56);
-    }
-
-    function boostToContent() {
-      if (isBoostScrolling) return;
-      isBoostScrolling = true;
-
-      const startY = window.scrollY;
-      const targetY = getTargetY();
-      const distance = targetY - startY;
-      const duration = 420;
-      let startTime = null;
-
-      function easeInExpo(t) {
-        if (t === 0) return 0;
-        if (t === 1) return 1;
-        return Math.pow(2, 10 * t - 10);
-      }
-
-      function step(timestamp) {
-        if (!startTime) startTime = timestamp;
-        const elapsed = timestamp - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = easeInExpo(progress);
-
-        window.scrollTo(0, startY + distance * eased);
-
-        if (progress < 1) {
-          requestAnimationFrame(step);
-        } else {
-          window.scrollTo(0, targetY);
-          virtualScroll = targetY;
-          isBoostScrolling = false;
-        }
-      }
-
-      requestAnimationFrame(step);
-    }
-
-    function applyDecelScroll(deltaY) {
-      const targetY = getTargetY();
-
-      if (deltaY > 0 && window.scrollY < targetY) {
-        const progress = Math.min(Math.max(virtualScroll / boostTriggerPoint, 0), 1);
-        const resistance = 0.14 + (1 - progress) * 0.12;
-        virtualScroll += deltaY * resistance;
-
-        if (virtualScroll >= boostTriggerPoint) {
-          boostToContent();
-        } else {
-          window.scrollTo(0, Math.min(virtualScroll, targetY));
-        }
-        return true;
-      }
-
-      if (deltaY < 0 && window.scrollY <= targetY && window.scrollY > 0) {
-        virtualScroll = Math.max(0, window.scrollY + deltaY * 0.45);
-        window.scrollTo(0, virtualScroll);
-        return true;
-      }
-
-      return false;
-    }
-
-    window.addEventListener("wheel", (e) => {
-      if (drawerMenu.classList.contains("open")) return;
-      if (isBoostScrolling) {
-        e.preventDefault();
-        return;
-      }
-
-      const targetY = getTargetY();
-      if (window.scrollY < targetY && e.deltaY > 0) {
-        e.preventDefault();
-        applyDecelScroll(e.deltaY);
-      } else if (window.scrollY <= targetY && window.scrollY > 0 && e.deltaY < 0) {
-        e.preventDefault();
-        applyDecelScroll(e.deltaY);
-      } else {
-        virtualScroll = window.scrollY;
-      }
-    }, { passive: false });
-
-    window.addEventListener("touchstart", (e) => {
-      if (e.touches.length === 1) {
-        touchStartY = e.touches[0].clientY;
-        virtualScroll = window.scrollY;
-      }
-    }, { passive: true });
-
-    window.addEventListener("touchmove", (e) => {
-      if (drawerMenu.classList.contains("open") || isBoostScrolling) return;
-      if (e.touches.length !== 1) return;
-
-      const currentY = e.touches[0].clientY;
-      const deltaY = touchStartY - currentY;
-      touchStartY = currentY;
-
-      const targetY = getTargetY();
-      if (window.scrollY < targetY && deltaY > 0) {
-        e.preventDefault();
-        applyDecelScroll(deltaY * 1.4);
-      }
-    }, { passive: false });
-
-    window.addEventListener("scroll", () => {
-      if (!isBoostScrolling) {
-        virtualScroll = window.scrollY;
-      }
-    }, { passive: true });
-
-    document.getElementById("scroll-hint").addEventListener("click", (e) => {
-      e.preventDefault();
-      boostToContent();
     });
   </script>
 </body>
