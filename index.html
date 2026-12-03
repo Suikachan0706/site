@@ -188,6 +188,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
 
     .hero-inner {
@@ -204,8 +205,10 @@
       align-items: center;
       justify-content: center;
       gap: clamp(18px, 3vh, 28px);
-      padding-bottom: 36px;
+      padding-bottom: 42px;
       overflow: hidden;
+      transform-origin: center top;
+      will-change: transform;
     }
 
     .icon-circle {
@@ -321,35 +324,45 @@
 
     .scroll-hint {
       position: absolute;
-      bottom: 10px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.14em;
-      color: rgba(28, 28, 28, 0.55);
+      color: rgba(28, 28, 28, 0.65);
       text-decoration: none;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      animation: floatHint 2s ease-in-out infinite;
+      gap: 5px;
+      z-index: 5;
     }
 
-    .scroll-hint span {
+    .pull-gauge {
+      width: 64px;
+      height: 4px;
+      background-color: rgba(28, 28, 28, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .pull-gauge-fill {
+      width: 0%;
+      height: 100%;
+      background-color: var(--neon-green);
+      box-shadow: 0 0 8px rgba(0, 255, 0, 0.8);
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
+    .scroll-line {
       display: block;
-      width: 1px;
-      height: 12px;
-      background-color: rgba(28, 28, 28, 0.45);
-    }
-
-    @keyframes floatHint {
-      0%, 100% {
-        transform: translate(-50%, 0);
-      }
-      50% {
-        transform: translate(-50%, 4px);
-      }
+      width: 2px;
+      height: 14px;
+      background-color: rgba(28, 28, 28, 0.5);
+      border-radius: 2px;
+      transform-origin: top center;
     }
 
     .content-wrapper {
@@ -360,6 +373,7 @@
       flex-direction: column;
       gap: 56px;
       user-select: text;
+      will-change: transform;
     }
 
     .section-block {
@@ -460,7 +474,7 @@
 <body>
 
   <header class="top-header">
-    <a href="#top" class="brand">
+    <a href="#top" class="brand" id="brand-link">
       <div class="brand-badge">
         <img src="無題582_20260307102346.png" alt="">
       </div>
@@ -482,7 +496,7 @@
   </nav>
 
   <section id="top" class="hero-section">
-    <div class="hero-inner">
+    <div class="hero-inner" id="hero-inner">
       <div class="icon-circle">
         <div class="icon-inner">
           <img id="icon-back" alt="">
@@ -494,14 +508,17 @@
         <div class="logo-track" id="logo-track"></div>
       </div>
 
-      <a href="#about" class="scroll-hint">
-        SCROLL
-        <span></span>
+      <a href="#about" class="scroll-hint" id="scroll-hint">
+        <span id="scroll-label">PULL TO SCROLL</span>
+        <div class="pull-gauge">
+          <div class="pull-gauge-fill" id="pull-gauge-fill"></div>
+        </div>
+        <span class="scroll-line" id="scroll-line"></span>
       </a>
     </div>
   </section>
 
-  <main class="content-wrapper">
+  <main class="content-wrapper" id="content-wrapper">
     <section id="about" class="section-block">
       <span class="section-tag">ABOUT</span>
       <h2 class="section-title">生きた伝説「スイカ」とは</h2>
@@ -645,6 +662,155 @@
           toggleMenu();
         }
       });
+    });
+
+    const heroSection = document.getElementById("top");
+    const heroInner = document.getElementById("hero-inner");
+    const contentWrapper = document.getElementById("content-wrapper");
+    const pullGaugeFill = document.getElementById("pull-gauge-fill");
+    const scrollLine = document.getElementById("scroll-line");
+    const scrollLabel = document.getElementById("scroll-label");
+
+    let pullAmount = 0;
+    let isLaunching = false;
+    let releaseTimer = null;
+    let touchStartY = 0;
+    const pullThreshold = 260;
+
+    function renderPullState(animate) {
+      const ratio = Math.min(pullAmount / pullThreshold, 1);
+      const eased = 1 - Math.pow(1 - ratio, 2);
+      const offsetY = eased * 46;
+      const scaleY = 1 + eased * 0.025;
+
+      if (animate) {
+        heroInner.style.transition = "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)";
+        contentWrapper.style.transition = "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)";
+        scrollLine.style.transition = "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)";
+      } else {
+        heroInner.style.transition = "none";
+        contentWrapper.style.transition = "none";
+        scrollLine.style.transition = "none";
+      }
+
+      heroInner.style.transform = `translateY(-${offsetY}px) scaleY(${scaleY})`;
+      contentWrapper.style.transform = `translateY(-${offsetY * 1.4}px)`;
+      pullGaugeFill.style.width = `${ratio * 100}%`;
+      scrollLine.style.transform = `scaleY(${1 + eased * 1.5})`;
+      scrollLabel.textContent = ratio > 0.05 ? `${Math.round(ratio * 100)}%` : "PULL TO SCROLL";
+    }
+
+    function snapBack() {
+      pullAmount = 0;
+      renderPullState(true);
+    }
+
+    function snapScrollTo(targetY) {
+      isLaunching = true;
+      pullAmount = 0;
+      renderPullState(true);
+
+      const startY = window.scrollY;
+      const distance = targetY - startY;
+      const duration = 580;
+      let startTime = null;
+
+      function easeOutBack(t) {
+        const c1 = 1.35;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+      }
+
+      function step(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeOutBack(progress);
+
+        window.scrollTo(0, startY + distance * eased);
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          window.scrollTo(0, targetY);
+          isLaunching = false;
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function isAtHeroTop() {
+      return window.scrollY <= 12;
+    }
+
+    function getAboutScrollTop() {
+      return Math.max(0, heroSection.offsetHeight - 56);
+    }
+
+    window.addEventListener("wheel", (e) => {
+      if (drawerMenu.classList.contains("open")) return;
+      if (isLaunching) {
+        e.preventDefault();
+        return;
+      }
+
+      if (isAtHeroTop() && e.deltaY > 0) {
+        e.preventDefault();
+        clearTimeout(releaseTimer);
+        pullAmount = Math.min(pullThreshold, pullAmount + e.deltaY * 0.85);
+        renderPullState(false);
+
+        if (pullAmount >= pullThreshold) {
+          snapScrollTo(getAboutScrollTop());
+        } else {
+          releaseTimer = setTimeout(snapBack, 220);
+        }
+      } else if (isAtHeroTop() && e.deltaY < 0 && pullAmount > 0) {
+        e.preventDefault();
+        clearTimeout(releaseTimer);
+        pullAmount = Math.max(0, pullAmount + e.deltaY * 0.85);
+        renderPullState(false);
+        releaseTimer = setTimeout(snapBack, 220);
+      }
+    }, { passive: false });
+
+    window.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) {
+        touchStartY = e.touches[0].clientY;
+        clearTimeout(releaseTimer);
+      }
+    }, { passive: true });
+
+    window.addEventListener("touchmove", (e) => {
+      if (drawerMenu.classList.contains("open") || isLaunching) return;
+      if (e.touches.length !== 1) return;
+
+      const currentY = e.touches[0].clientY;
+      const deltaY = touchStartY - currentY;
+
+      if (isAtHeroTop() && deltaY > 0) {
+        e.preventDefault();
+        pullAmount = Math.min(pullThreshold, deltaY * 1.15);
+        renderPullState(false);
+
+        if (pullAmount >= pullThreshold) {
+          snapScrollTo(getAboutScrollTop());
+        }
+      }
+    }, { passive: false });
+
+    window.addEventListener("touchend", () => {
+      if (!isLaunching && pullAmount > 0 && pullAmount < pullThreshold) {
+        snapBack();
+      }
+    });
+
+    document.getElementById("scroll-hint").addEventListener("click", (e) => {
+      e.preventDefault();
+      if (!isLaunching) {
+        snapScrollTo(getAboutScrollTop());
+      }
     });
   </script>
 </body>
