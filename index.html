@@ -209,8 +209,8 @@
     }
 
     .icon-circle {
-      width: min(76vw, 440px);
-      height: min(76vw, 440px);
+      width: min(74vw, 420px);
+      height: min(74vw, 420px);
       border-radius: 50%;
       border: clamp(10px, 2.4vw, 14px) solid var(--neon-green);
       box-shadow:
@@ -257,58 +257,61 @@
       opacity: 1;
     }
 
-    .sns-ticker {
-      width: min(88%, 540px);
+    .logo-marquee {
+      width: 100%;
       overflow: hidden;
-      padding: 8px 0;
-      background-color: rgba(17, 19, 21, 0.92);
-      border: 1.5px solid var(--neon-green);
-      border-radius: 999px;
-      box-shadow: 0 0 14px rgba(0, 255, 0, 0.35);
+      padding: 6px 0;
       mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
       -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
     }
 
-    .sns-track {
+    .logo-track {
       display: flex;
       width: max-content;
-      animation: tickerFlow 16s linear infinite;
+      animation: marqueeFlow 18s linear infinite;
     }
 
-    .sns-ticker:hover .sns-track {
+    .logo-marquee:hover .logo-track {
       animation-play-state: paused;
     }
 
-    .sns-group {
+    .logo-group {
       display: flex;
       align-items: center;
       gap: 16px;
       padding-right: 16px;
     }
 
-    .sns-dots {
-      color: var(--neon-green);
-      font-weight: 800;
-      letter-spacing: 0.28em;
-      font-size: 0.9rem;
-      opacity: 0.85;
-    }
-
-    .sns-item {
-      color: #ffffff;
+    .logo-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 144px;
+      height: 48px;
+      padding: 6px 14px;
+      background-color: #ffffff;
+      border: 1.5px solid rgba(28, 28, 28, 0.14);
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
       text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      transition: color 0.2s ease, text-shadow 0.2s ease;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .sns-item:hover {
-      color: var(--neon-green);
-      text-shadow: 0 0 8px rgba(0, 255, 0, 0.7);
+    .logo-banner:hover {
+      transform: translateY(-2px);
+      border-color: var(--neon-green);
+      box-shadow: 0 4px 14px rgba(0, 255, 0, 0.35);
     }
 
-    @keyframes tickerFlow {
+    .logo-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    @keyframes marqueeFlow {
       0% {
         transform: translateX(0);
       }
@@ -488,25 +491,8 @@
         </div>
       </div>
 
-      <div class="sns-ticker">
-        <div class="sns-track">
-          <div class="sns-group">
-            <span class="sns-dots">・・・・</span>
-            <a href="#links" class="sns-item">YouTube</a>
-            <span class="sns-dots">・・・・</span>
-            <a href="#links" class="sns-item">TikTok</a>
-            <span class="sns-dots">・・・・</span>
-            <a href="#links" class="sns-item">X</a>
-          </div>
-          <div class="sns-group" aria-hidden="true">
-            <span class="sns-dots">・・・・</span>
-            <a href="#links" class="sns-item" tabindex="-1">YouTube</a>
-            <span class="sns-dots">・・・・</span>
-            <a href="#links" class="sns-item" tabindex="-1">TikTok</a>
-            <span class="sns-dots">・・・・</span>
-            <a href="#links" class="sns-item" tabindex="-1">X</a>
-          </div>
-        </div>
+      <div class="logo-marquee">
+        <div class="logo-track" id="logo-track"></div>
       </div>
 
       <a href="#about" class="scroll-hint">
@@ -572,6 +558,12 @@
       "1768901081140.jpg"
     ];
 
+    const bannerLogos = [
+      { img: "youtube.png", url: "#links", alt: "YouTube" },
+      { img: "tiktok.png", url: "#links", alt: "TikTok" },
+      { img: "x.png", url: "#links", alt: "X" }
+    ];
+
     const iconBack = document.getElementById("icon-back");
     const iconFront = document.getElementById("icon-front");
     let currentIndex = 0;
@@ -595,6 +587,44 @@
           currentIndex = nextIndex;
         }, 600);
       }, 5000);
+    }
+
+    const logoTrack = document.getElementById("logo-track");
+
+    function createBannerGroup(isClone) {
+      const group = document.createElement("div");
+      group.className = "logo-group";
+      if (isClone) {
+        group.setAttribute("aria-hidden", "true");
+      }
+
+      const repeatCount = bannerLogos.length < 4 ? 3 : 1;
+      for (let i = 0; i < repeatCount; i++) {
+        bannerLogos.forEach((item) => {
+          const link = document.createElement("a");
+          link.className = "logo-banner";
+          link.href = item.url;
+          if (item.url.startsWith("http")) {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+          }
+          if (isClone) {
+            link.tabIndex = -1;
+          }
+
+          const img = document.createElement("img");
+          img.src = item.img;
+          img.alt = item.alt;
+          link.appendChild(img);
+          group.appendChild(link);
+        });
+      }
+      return group;
+    }
+
+    if (bannerLogos.length > 0) {
+      logoTrack.appendChild(createBannerGroup(false));
+      logoTrack.appendChild(createBannerGroup(true));
     }
 
     const hamburgerBtn = document.getElementById("hamburger-btn");
