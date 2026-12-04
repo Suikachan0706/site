@@ -50,7 +50,7 @@
       width: 112vw;
       height: 124vh;
       background-color: var(--default-bg);
-      background-image: url("watermarked_img_1998903313015308102.jpg");
+      background-image: url("スイカと蔓の水彩フレーム.png");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -58,6 +58,15 @@
       pointer-events: none;
       transform: translate3d(0, 0, 0);
       will-change: transform;
+    }
+
+    /* PC表示では9:16縦長画像の下側を中心に表示 */
+    @media (min-width: 769px) {
+      .site-parallax-bg {
+        top: -22vh;
+        height: 134vh;
+        background-position: center bottom;
+      }
     }
 
     .top-header {
