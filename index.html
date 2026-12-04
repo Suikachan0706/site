@@ -213,8 +213,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(18px, 3vh, 28px);
-      padding-bottom: 36px;
+      gap: clamp(14px, 2.4vh, 24px);
+      padding-bottom: 44px;
       overflow: hidden;
       clip-path: circle(0px at 50% 50%);
       animation: irisExpand 1.35s cubic-bezier(0.25, 0.9, 0.35, 1) 0.52s forwards;
@@ -275,8 +275,8 @@
     }
 
     .icon-circle {
-      width: min(74vw, 420px);
-      height: min(74vw, 420px);
+      width: min(74vw, 420px, 46vh);
+      height: min(74vw, 420px, 46vh);
       border-radius: 50%;
       border: clamp(10px, 2.4vw, 14px) solid var(--neon-green);
       box-shadow: none;
@@ -375,7 +375,7 @@
     .logo-marquee {
       width: 100%;
       overflow: hidden;
-      padding: 6px 0;
+      padding: 4px 0;
       mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
       -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
     }
@@ -391,31 +391,11 @@
       will-change: transform;
     }
 
-    .logo-marquee.intro-done:hover .logo-track {
-      animation-play-state: paused;
-    }
-
     .logo-group {
       display: flex;
       align-items: center;
       gap: 22px;
       padding-right: 22px;
-    }
-
-    .logo-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .logo-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: #1c1c1c;
-      line-height: 1.1;
     }
 
     .logo-banner {
@@ -446,13 +426,27 @@
       display: block;
     }
 
-    @keyframes marqueeFlow {
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
+    .sns-plate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: min(74vw, 420px);
+      height: clamp(44px, 6.2vh, 56px);
+      background-color: var(--neon-green);
+      color: #111315;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0, 255, 0, 0.25);
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sns-plate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 255, 0, 0.45);
     }
 
     .scroll-hint {
@@ -635,6 +629,8 @@
           <div class="logo-track" id="logo-track"></div>
         </div>
 
+        <a href="#links" class="sns-plate">SNSアカウント</a>
+
         <a href="#about" class="scroll-hint">
           SCROLL
           <span></span>
@@ -713,11 +709,20 @@
     const logoTrack = document.getElementById("logo-track");
     let currentIndex = 0;
     let isIntroUnlocked = false;
+    let isHoverPaused = false;
 
     if (iconImages.length > 0) {
       iconFront.src = iconImages[0];
       introDummyImg.src = iconImages[0];
     }
+
+    logoMarquee.addEventListener("mouseenter", () => {
+      if (isIntroUnlocked) isHoverPaused = true;
+    });
+
+    logoMarquee.addEventListener("mouseleave", () => {
+      isHoverPaused = false;
+    });
 
     function createBannerGroup(isClone) {
       const group = document.createElement("div");
@@ -729,16 +734,6 @@
       const repeatCount = bannerLogos.length < 4 ? 3 : 1;
       for (let i = 0; i < repeatCount; i++) {
         bannerLogos.forEach((item) => {
-          const itemWrap = document.createElement("div");
-          itemWrap.className = "logo-item";
-
-          if (!isClone) {
-            const label = document.createElement("span");
-            label.className = "logo-label";
-            label.textContent = "SNSアカウント";
-            itemWrap.appendChild(label);
-          }
-
           const link = document.createElement("a");
           link.className = "logo-banner";
           link.href = item.url;
@@ -760,8 +755,7 @@
           img.src = item.img;
           img.alt = item.alt;
           link.appendChild(img);
-          itemWrap.appendChild(link);
-          group.appendChild(itemWrap);
+          group.appendChild(link);
         });
       }
       return group;
@@ -804,7 +798,7 @@
 
       const elapsed = now - introStartTime;
       const normalSpeed = groupWidth / normalDurationSec;
-      const fastSpeed = normalSpeed * 12;
+      const fastSpeed = normalSpeed * 22;
 
       let currentSpeed = normalSpeed;
       if (elapsed < introDurationMs) {
@@ -816,6 +810,8 @@
           const easeOut = 1 - Math.pow(1 - decelT, 2);
           currentSpeed = fastSpeed + (normalSpeed - fastSpeed) * easeOut;
         }
+      } else if (isHoverPaused) {
+        currentSpeed = 0;
       }
 
       if (groupWidth > 0) {
