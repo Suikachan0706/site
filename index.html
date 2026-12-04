@@ -216,9 +216,10 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: clamp(14px, 2.4vh, 24px);
-      padding-bottom: 46px;
+      justify-content: flex-end;
+      gap: clamp(10px, 1.8vh, 18px);
+      padding-top: clamp(72px, 11vh, 96px);
+      padding-bottom: clamp(54px, 7.6vh, 72px);
       overflow: hidden;
       clip-path: circle(0px at 50% 50%);
       animation: irisExpand 1.35s cubic-bezier(0.25, 0.9, 0.35, 1) 1.78s forwards;
@@ -249,6 +250,7 @@
       filter: drop-shadow(0 3px 0 rgba(0, 255, 0, 0.65)) drop-shadow(0 6px 12px rgba(17, 19, 21, 0.22));
     }
 
+    /* スマホ：今の左上位置 */
     .hero-sub-wrap {
       position: absolute;
       top: clamp(16px, 2.6vw, 24px);
@@ -292,13 +294,20 @@
       cursor: default;
     }
 
+    /* PC：中央アイコンの左・流れるSNSバーの上 */
     @media (min-width: 769px) {
+      .hero-sub-wrap {
+        top: auto;
+        left: clamp(24px, 4vw, 64px);
+        bottom: clamp(142px, 19vh, 186px);
+      }
+
       .hero-sub-badge {
-        min-width: 264px;
-        padding: 26px 40px 20px 20px;
+        min-width: 248px;
+        padding: 22px 34px 16px 18px;
         border-radius: 18px;
-        font-size: 1.24rem;
-        gap: 11px;
+        font-size: 1.16rem;
+        gap: 10px;
       }
     }
 
@@ -321,10 +330,10 @@
 
     @media (min-width: 769px) {
       .hero-sub-top-tag {
-        top: -14px;
-        left: 18px;
+        top: -13px;
+        left: 16px;
         padding: 1.5px 10px;
-        font-size: 1.02rem;
+        font-size: 0.96rem;
       }
     }
 
@@ -339,8 +348,8 @@
 
     @media (min-width: 769px) {
       .hero-sub-dot {
-        width: 10px;
-        height: 10px;
+        width: 9px;
+        height: 9px;
       }
     }
 
@@ -364,10 +373,10 @@
 
     @media (min-width: 769px) {
       .suika-stamp {
-        right: -13px;
-        bottom: -12px;
-        width: 34px;
-        height: 34px;
+        right: -12px;
+        bottom: -11px;
+        width: 32px;
+        height: 32px;
       }
     }
 
@@ -379,8 +388,8 @@
 
     @media (min-width: 769px) {
       .suika-stamp svg {
-        width: 24px;
-        height: 24px;
+        width: 22px;
+        height: 22px;
       }
     }
 
@@ -397,7 +406,7 @@
     @media (min-width: 769px) {
       .hero-sub-note {
         padding-left: 6px;
-        font-size: 0.74rem;
+        font-size: 0.72rem;
       }
     }
 
@@ -415,8 +424,8 @@
     }
 
     .intro-dummy {
-      width: min(74vw, 420px);
-      height: min(74vw, 420px);
+      width: min(82vw, 480px);
+      height: min(82vw, 480px);
       border-radius: 50%;
       background-color: var(--default-bg);
       overflow: hidden;
@@ -533,11 +542,12 @@
       }
     }
 
+    /* 中央アイコンを少し大きく調整 */
     .icon-circle {
-      width: min(74vw, 420px, 46vh);
-      height: min(74vw, 420px, 46vh);
+      width: min(82vw, 460px, 50vh);
+      height: min(82vw, 460px, 50vh);
       border-radius: 50%;
-      border: clamp(10px, 2.4vw, 14px) solid var(--neon-green);
+      border: clamp(11px, 2.5vw, 15px) solid var(--neon-green);
       box-shadow: none;
       background-color: #ffffff;
       overflow: hidden;
@@ -554,9 +564,9 @@
 
     @media (min-width: 769px) {
       .icon-circle {
-        width: min(460px, 54vh);
-        height: min(460px, 54vh);
-        margin-bottom: -26px;
+        width: min(520px, 58vh);
+        height: min(520px, 58vh);
+        margin-bottom: -14px;
       }
     }
 
@@ -645,7 +655,7 @@
       z-index: 3;
       width: 100%;
       overflow: hidden;
-      padding: 4px 0;
+      padding: 2px 0;
       mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
       -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
     }
@@ -704,7 +714,7 @@
       justify-content: center;
       gap: 10px;
       width: min(74vw, 420px);
-      height: clamp(44px, 6.2vh, 54px);
+      height: clamp(42px, 5.8vh, 52px);
       padding: 0 20px;
       background-color: transparent;
       color: var(--ink-dark);
@@ -769,13 +779,14 @@
         0 6px 18px rgba(17, 19, 21, 0.18);
     }
 
+    /* スイカ物語ヒントを最下部に固定してSNSボタンと被らないように配置 */
     .scroll-hint {
       position: absolute;
       z-index: 4;
-      bottom: 10px;
+      bottom: 8px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       color: rgba(17, 19, 21, 0.72);
@@ -783,7 +794,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       white-space: nowrap;
       transition: color 0.2s ease;
       animation: floatHint 2s ease-in-out infinite;
@@ -807,11 +818,11 @@
         transform: translate(-50%, 0);
       }
       50% {
-        transform: translate(-50%, 4px);
+        transform: translate(-50%, 3px);
       }
     }
 
-    /* 遠景の固定レイヤー：下の説明エリアに入っている間だけ表示し、スクロール速度は 0.075 倍 */
+    /* 遠景の固定レイヤー：下の説明エリアに入っている間だけ表示し、スクロール速度は 0.05 倍 */
     .lower-bg-stage {
       position: fixed;
       inset: 0;
@@ -1354,7 +1365,7 @@
     const lowerBgStage = document.getElementById("lower-bg-stage");
     const lowerBgLayer = document.getElementById("lower-bg-layer");
     const mainContent = document.getElementById("main-content");
-    const LOWER_BG_SPEED = 0.075;
+    const LOWER_BG_SPEED = 0.05;
     let lowerBgTicking = false;
 
     function updateLowerBgScroll() {
