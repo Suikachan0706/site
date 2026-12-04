@@ -810,7 +810,7 @@
       }
     }
 
-    /* 下の説明エリアのみに背景を配置（余白ゼロ＆0.05倍スクロール） */
+    /* 下の説明エリアのみに背景を配置（余白ゼロ＆0.075倍スクロール） */
     .content-wrapper {
       position: relative;
       width: 100%;
@@ -828,10 +828,10 @@
 
     .lower-bg-layer {
       position: absolute;
-      top: -12%;
-      left: -4%;
-      width: 108%;
-      height: 124%;
+      top: -15%;
+      left: -5%;
+      width: 110%;
+      height: 130%;
       background-image: url("スイカと蔓の水彩フレーム.png");
       background-size: cover;
       background-position: center;
@@ -1345,7 +1345,7 @@
     ];
 
     const lowerBgLayer = document.getElementById("lower-bg-layer");
-    const LOWER_BG_SPEED = 0.05;
+    const LOWER_BG_SPEED = 0.075;
     let lowerBgTicking = false;
 
     function updateLowerBgScroll() {
