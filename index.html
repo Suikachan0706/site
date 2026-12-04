@@ -192,15 +192,23 @@
       overflow: hidden;
     }
 
-    .hero-inner {
+    .hero-frame {
       position: relative;
       width: calc(100% - (var(--frame-gap) * 2));
       height: calc(100% - (var(--frame-gap) * 2));
+      background-color: var(--neon-green);
+      border: 1px solid rgba(28, 28, 28, 0.25);
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
       background-color: var(--default-bg);
       background-image: url("bg.png");
       background-size: cover;
       background-position: center;
-      border: 1px solid rgba(28, 28, 28, 0.25);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -208,6 +216,62 @@
       gap: clamp(18px, 3vh, 28px);
       padding-bottom: 36px;
       overflow: hidden;
+      clip-path: circle(0px at 50% 50%);
+      animation: irisExpand 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+    }
+
+    @keyframes irisExpand {
+      0% {
+        clip-path: circle(min(37vw, 210px) at 50% 50%);
+      }
+      100% {
+        clip-path: circle(150% at 50% 50%);
+      }
+    }
+
+    .intro-dummy {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(74vw, 420px);
+      height: min(74vw, 420px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background-color: var(--default-bg);
+      overflow: hidden;
+      z-index: 6;
+      pointer-events: none;
+      animation: dummyHide 0.55s ease forwards;
+    }
+
+    .intro-dummy img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: dummyImgFade 0.35s ease 0.15s forwards;
+    }
+
+    @keyframes dummyImgFade {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.94);
+      }
+    }
+
+    @keyframes dummyHide {
+      0%, 99% {
+        opacity: 1;
+        visibility: visible;
+      }
+      100% {
+        opacity: 0;
+        visibility: hidden;
+      }
     }
 
     .icon-circle {
@@ -215,23 +279,72 @@
       height: min(74vw, 420px);
       border-radius: 50%;
       border: clamp(10px, 2.4vw, 14px) solid var(--neon-green);
-      box-shadow:
-        0 0 24px rgba(0, 255, 0, 0.55),
-        0 0 48px rgba(0, 255, 0, 0.25),
-        inset 0 0 18px rgba(0, 255, 0, 0.25);
+      box-shadow: none;
       background-color: #ffffff;
       overflow: hidden;
       position: relative;
       flex-shrink: 0;
+      opacity: 0;
+      transform: translateY(72vh);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation:
+        iconRiseBounce 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards,
+        iconGlowBurst 0.6s ease-out 2.2s forwards;
     }
 
-    .icon-circle:hover {
+    .icon-circle.intro-done {
+      opacity: 1;
+      transform: translateY(0);
+      box-shadow:
+        0 0 24px rgba(0, 255, 0, 0.55),
+        0 0 48px rgba(0, 255, 0, 0.25),
+        inset 0 0 18px rgba(0, 255, 0, 0.25);
+      animation: none;
+    }
+
+    .icon-circle.intro-done:hover {
       transform: scale(1.02);
       box-shadow:
         0 0 32px rgba(0, 255, 0, 0.8),
         0 0 64px rgba(0, 255, 0, 0.35),
         inset 0 0 24px rgba(0, 255, 0, 0.35);
+    }
+
+    @keyframes iconRiseBounce {
+      0% {
+        opacity: 1;
+        transform: translateY(72vh);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(-28px);
+      }
+      85% {
+        opacity: 1;
+        transform: translateY(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes iconGlowBurst {
+      0% {
+        box-shadow: none;
+      }
+      50% {
+        box-shadow:
+          0 0 42px rgba(0, 255, 0, 0.95),
+          0 0 80px rgba(0, 255, 0, 0.55),
+          inset 0 0 26px rgba(0, 255, 0, 0.45);
+      }
+      100% {
+        box-shadow:
+          0 0 24px rgba(0, 255, 0, 0.55),
+          0 0 48px rgba(0, 255, 0, 0.25),
+          inset 0 0 18px rgba(0, 255, 0, 0.25);
+      }
     }
 
     .icon-inner {
@@ -484,22 +597,28 @@
   </nav>
 
   <section id="top" class="hero-section">
-    <div class="hero-inner">
-      <div class="icon-circle">
-        <div class="icon-inner">
-          <img id="icon-back" alt="">
-          <img id="icon-front" alt="">
+    <div class="hero-frame">
+      <div class="intro-dummy" id="intro-dummy">
+        <img id="intro-dummy-img" alt="">
+      </div>
+
+      <div class="hero-inner">
+        <div class="icon-circle" id="icon-circle">
+          <div class="icon-inner">
+            <img id="icon-back" alt="">
+            <img id="icon-front" alt="">
+          </div>
         </div>
-      </div>
 
-      <div class="logo-marquee">
-        <div class="logo-track" id="logo-track"></div>
-      </div>
+        <div class="logo-marquee">
+          <div class="logo-track" id="logo-track"></div>
+        </div>
 
-      <a href="#about" class="scroll-hint">
-        SCROLL
-        <span></span>
-      </a>
+        <a href="#about" class="scroll-hint">
+          SCROLL
+          <span></span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -567,11 +686,18 @@
 
     const iconBack = document.getElementById("icon-back");
     const iconFront = document.getElementById("icon-front");
+    const introDummyImg = document.getElementById("intro-dummy-img");
+    const iconCircle = document.getElementById("icon-circle");
     let currentIndex = 0;
 
     if (iconImages.length > 0) {
       iconFront.src = iconImages[0];
+      introDummyImg.src = iconImages[0];
     }
+
+    setTimeout(() => {
+      iconCircle.classList.add("intro-done");
+    }, 2850);
 
     if (iconImages.length > 1) {
       setInterval(() => {
