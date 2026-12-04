@@ -232,6 +232,22 @@
       }
     }
 
+    .hero-brush-top-right {
+      position: absolute;
+      top: clamp(10px, 2.2vw, 22px);
+      right: clamp(12px, 2.4vw, 26px);
+      z-index: 5;
+      pointer-events: none;
+      transform: rotate(-5deg);
+    }
+
+    .hero-brush-top-right svg {
+      width: clamp(92px, 16vw, 152px);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 3px 0 rgba(0, 255, 0, 0.65)) drop-shadow(0 6px 12px rgba(17, 19, 21, 0.22));
+    }
+
     .hero-sub-wrap {
       position: absolute;
       top: clamp(16px, 2.6vw, 24px);
@@ -1114,6 +1130,23 @@
       </div>
 
       <div class="hero-inner">
+        <div class="hero-brush-top-right" aria-hidden="true">
+          <svg viewBox="0 0 240 120" fill="none">
+            <!-- ス -->
+            <path d="M24 30 C52 25, 84 21, 106 20 C94 42, 66 66, 32 82" stroke="#111315" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M64 46 C78 60, 94 74, 110 86" stroke="#111315" stroke-width="10.5" stroke-linecap="round"/>
+            <path d="M104 82 L117 92" stroke="#111315" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- イ -->
+            <path d="M162 24 C150 42, 136 58, 121 71" stroke="#111315" stroke-width="10.5" stroke-linecap="round"/>
+            <path d="M148 44 L148 86" stroke="#111315" stroke-width="11" stroke-linecap="round"/>
+            <path d="M148 83 L146 93" stroke="#111315" stroke-width="4" stroke-linecap="round"/>
+            <!-- カ -->
+            <path d="M172 43 C188 41, 204 40, 217 41 C215 62, 211 78, 204 87 C199 93, 192 91, 186 85" stroke="#111315" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M196 22 C192 48, 184 70, 171 86" stroke="#111315" stroke-width="10.5" stroke-linecap="round"/>
+            <path d="M206 83 L214 92" stroke="#111315" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
         <div class="hero-sub-wrap">
           <div class="hero-sub-badge" id="hero-sub-badge">
             <span class="hero-sub-top-tag">Youtub</span>
