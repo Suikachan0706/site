@@ -42,17 +42,17 @@
       user-select: none;
     }
 
-    /* ページ全体を覆う固定背景レイヤー（スクロールより遅く動いて途切れない） */
+    /* ページ全体を覆う固定背景レイヤー（スクロールは通常、背景は0.1倍でゆっくり移動） */
     .site-parallax-bg {
       position: fixed;
-      top: -12vh;
-      left: -6vw;
-      width: 112vw;
-      height: 124vh;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 120vh;
       background-color: var(--default-bg);
       background-image: url("スイカと蔓の水彩フレーム.png");
-      background-size: cover;
-      background-position: center;
+      background-size: 100% auto;
+      background-position: center top;
       background-repeat: no-repeat;
       z-index: 0;
       pointer-events: none;
@@ -60,12 +60,12 @@
       will-change: transform;
     }
 
-    /* PC表示では9:16縦長画像の下側を中心に表示 */
+    /* PC（16:9フレーム）では横幅を基準にスイカ柄が見えるよう調整 */
     @media (min-width: 769px) {
       .site-parallax-bg {
-        top: -22vh;
-        height: 134vh;
-        background-position: center bottom;
+        background-image: url("スイカづくしの夏フレーム.png");
+        background-size: 100% auto;
+        background-position: center top;
       }
     }
 
@@ -227,7 +227,7 @@
       position: relative;
       width: calc(100% - (var(--frame-gap) * 2));
       height: calc(100% - (var(--frame-gap) * 2));
-      background-color: var(--neon-green);
+      background-color: rgba(246, 244, 239, 0.25);
       border: 1.5px solid rgba(17, 19, 21, 0.28);
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
       overflow: hidden;
@@ -295,7 +295,7 @@
       min-width: 196px;
       padding: 20px 30px 14px 16px;
       border-radius: 16px;
-      background-color: rgba(17, 19, 21, 0.62);
+      background-color: rgba(17, 19, 21, 0.68);
       background-image: repeating-linear-gradient(
         135deg,
         rgba(17, 19, 21, 0.22) 0px,
@@ -414,8 +414,8 @@
       font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.04em;
-      color: rgba(17, 19, 21, 0.78);
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+      color: rgba(17, 19, 21, 0.85);
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
       line-height: 1.2;
     }
 
@@ -803,7 +803,7 @@
       font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.14em;
-      color: rgba(17, 19, 21, 0.72);
+      color: rgba(17, 19, 21, 0.82);
       text-decoration: none;
       display: flex;
       flex-direction: column;
@@ -1332,14 +1332,13 @@
     ];
 
     const parallaxBg = document.getElementById("site-parallax-bg");
-    const PARALLAX_SPEED = 0.35;
-    const MAX_PARALLAX_SHIFT = 160;
+    const PARALLAX_SPEED = 0.1;
     let parallaxTicking = false;
 
     function updateParallaxBg() {
       if (!parallaxBg) return;
       const scrollY = window.scrollY || window.pageYOffset || 0;
-      const shift = Math.min(scrollY * PARALLAX_SPEED, MAX_PARALLAX_SHIFT);
+      const shift = scrollY * PARALLAX_SPEED;
       parallaxBg.style.transform = `translate3d(0, ${-shift}px, 0)`;
       parallaxTicking = false;
     }
