@@ -217,6 +217,7 @@
       background-color: var(--neon-soft);
     }
 
+    /* ヒーローセクション：中央に斜線背景を敷かない */
     .hero-section {
       position: relative;
       z-index: 2;
@@ -224,43 +225,55 @@
       height: 100vh;
       height: 100svh;
       padding-top: var(--header-height);
-      background-color: var(--neon-green);
-      background-image: repeating-linear-gradient(
-        -45deg,
-        transparent 0px,
-        transparent 15px,
-        rgba(246, 244, 239, 0.42) 15px,
-        rgba(246, 244, 239, 0.42) 30px
-      );
+      background-color: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
 
-    /* 外枠は緑を維持しつつ、中央は透明にして背景を見せる */
+    /* 外枠の模様（枠線＋斜線ボーダー）だけを配置し、中はくりぬいて背景を見せる */
     .hero-frame {
       position: relative;
       width: calc(100% - (var(--frame-gap) * 2));
       height: calc(100% - (var(--frame-gap) * 2));
       background-color: transparent;
-      border: 1.5px solid rgba(17, 19, 21, 0.28);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+      border: 14px solid var(--neon-green);
+      border-radius: 16px;
+      outline: 2px solid rgba(17, 19, 21, 0.28);
+      box-shadow:
+        inset 0 0 0 2px rgba(17, 19, 21, 0.28),
+        0 0 0 4px rgba(0, 255, 0, 0.25);
       overflow: hidden;
     }
 
-    /* 開いていく緑のアイリス層（開き終わったら消えて中央の背景が見える） */
+    .hero-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 10px;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          transparent 0px,
+          transparent 12px,
+          rgba(246, 244, 239, 0.55) 12px,
+          rgba(246, 244, 239, 0.55) 24px
+        ) border-box;
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* 開いていく緑のアイリス（無地のネオングリーンで開き、消えて中央の背景を見せる） */
     .hero-green-iris {
       position: absolute;
       inset: 0;
       background-color: var(--neon-green);
-      background-image: repeating-linear-gradient(
-        -45deg,
-        transparent 0px,
-        transparent 15px,
-        rgba(246, 244, 239, 0.42) 15px,
-        rgba(246, 244, 239, 0.42) 30px
-      );
       z-index: 0;
       pointer-events: none;
       clip-path: circle(min(37vw, 210px) at 50% 50%);
@@ -272,7 +285,7 @@
         clip-path: circle(min(37vw, 210px) at 50% 50%);
         opacity: 1;
       }
-      85% {
+      80% {
         opacity: 1;
       }
       100% {
@@ -476,7 +489,7 @@
       }
     }
 
-    /* 固定ロード画面（緑の斜線ベースを維持） */
+    /* 固定ロード画面（純粋なネオングリーンで外枠の斜線柄は入れない） */
     .intro-stage {
       position: fixed;
       inset: var(--header-height) 0 0 0;
@@ -486,13 +499,6 @@
       justify-content: center;
       gap: 18px;
       background-color: var(--neon-green);
-      background-image: repeating-linear-gradient(
-        -45deg,
-        transparent 0px,
-        transparent 15px,
-        rgba(246, 244, 239, 0.42) 15px,
-        rgba(246, 244, 239, 0.42) 30px
-      );
       z-index: 12;
       pointer-events: none;
       animation: introStageHide 0.36s ease 1.48s forwards;
@@ -1226,15 +1232,12 @@
       <div class="hero-inner">
         <div class="hero-brush-top-right" aria-hidden="true">
           <svg viewBox="0 0 240 120" fill="none">
-            <!-- ス -->
             <path d="M24 30 C52 25, 84 21, 106 20 C94 42, 66 66, 32 82" stroke="#111315" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M64 46 C78 60, 94 74, 110 86" stroke="#111315" stroke-width="10.5" stroke-linecap="round"/>
             <path d="M104 82 L117 92" stroke="#111315" stroke-width="4.5" stroke-linecap="round"/>
-            <!-- イ -->
             <path d="M162 24 C150 42, 136 58, 121 71" stroke="#111315" stroke-width="10.5" stroke-linecap="round"/>
             <path d="M148 44 L148 86" stroke="#111315" stroke-width="11" stroke-linecap="round"/>
             <path d="M148 83 L146 93" stroke="#111315" stroke-width="4" stroke-linecap="round"/>
-            <!-- カ -->
             <path d="M172 43 C188 41, 204 40, 217 41 C215 62, 211 78, 204 87 C199 93, 192 91, 186 85" stroke="#111315" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M196 22 C192 48, 184 70, 171 86" stroke="#111315" stroke-width="10.5" stroke-linecap="round"/>
             <path d="M206 83 L214 92" stroke="#111315" stroke-width="4.5" stroke-linecap="round"/>
