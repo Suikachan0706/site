@@ -42,6 +42,24 @@
       user-select: none;
     }
 
+    /* ページ全体を覆う固定背景レイヤー（スクロールより遅く動いて途切れない） */
+    .site-parallax-bg {
+      position: fixed;
+      top: -12vh;
+      left: -6vw;
+      width: 112vw;
+      height: 124vh;
+      background-color: var(--default-bg);
+      background-image: url("watermarked_img_1998903313015308102.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 0;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+    }
+
     .top-header {
       position: fixed;
       top: 0;
@@ -177,6 +195,7 @@
 
     .hero-section {
       position: relative;
+      z-index: 1;
       width: 100%;
       height: 100vh;
       height: 100svh;
@@ -209,9 +228,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      background-color: var(--default-bg);
-      background-size: cover;
-      background-position: center;
+      background-color: transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -811,6 +828,8 @@
     }
 
     .content-wrapper {
+      position: relative;
+      z-index: 1;
       max-width: 860px;
       margin: 0 auto;
       padding: 64px 20px 96px;
@@ -822,11 +841,12 @@
 
     .section-block {
       position: relative;
-      background-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(4px);
       border: 1.5px solid rgba(17, 19, 21, 0.14);
       border-radius: 20px;
       padding: 32px 26px;
-      box-shadow: 0 8px 28px rgba(17, 19, 21, 0.05);
+      box-shadow: 0 8px 28px rgba(17, 19, 21, 0.08);
       scroll-margin-top: calc(var(--header-height) + 20px);
       overflow: hidden;
       opacity: 0;
@@ -1067,6 +1087,8 @@
     }
 
     .site-footer {
+      position: relative;
+      z-index: 1;
       background-color: var(--ink-dark);
       color: rgba(246, 244, 239, 0.75);
       text-align: center;
@@ -1092,6 +1114,8 @@
   </style>
 </head>
 <body>
+
+  <div class="site-parallax-bg" id="site-parallax-bg" aria-hidden="true"></div>
 
   <header class="top-header">
     <a href="#top" class="brand">
@@ -1132,15 +1156,12 @@
       <div class="hero-inner">
         <div class="hero-brush-top-right" aria-hidden="true">
           <svg viewBox="0 0 240 120" fill="none">
-            <!-- ス -->
             <path d="M24 30 C52 25, 84 21, 106 20 C94 42, 66 66, 32 82" stroke="#111315" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M64 46 C78 60, 94 74, 110 86" stroke="#111315" stroke-width="10.5" stroke-linecap="round"/>
             <path d="M104 82 L117 92" stroke="#111315" stroke-width="4.5" stroke-linecap="round"/>
-            <!-- イ -->
             <path d="M162 24 C150 42, 136 58, 121 71" stroke="#111315" stroke-width="10.5" stroke-linecap="round"/>
             <path d="M148 44 L148 86" stroke="#111315" stroke-width="11" stroke-linecap="round"/>
             <path d="M148 83 L146 93" stroke="#111315" stroke-width="4" stroke-linecap="round"/>
-            <!-- カ -->
             <path d="M172 43 C188 41, 204 40, 217 41 C215 62, 211 78, 204 87 C199 93, 192 91, 186 85" stroke="#111315" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M196 22 C192 48, 184 70, 171 86" stroke="#111315" stroke-width="10.5" stroke-linecap="round"/>
             <path d="M206 83 L214 92" stroke="#111315" stroke-width="4.5" stroke-linecap="round"/>
@@ -1300,6 +1321,28 @@
       { img: "無題719_20261204173843.png", url: "https://www.tiktok.com/@suikachan_0706?_r=1&_t=ZS-9BuyxiCWjlU", alt: "TikTok" },
       { img: "無題719_20261204173847.png", url: "https://x.com/Suikachan_0706", alt: "X" }
     ];
+
+    const parallaxBg = document.getElementById("site-parallax-bg");
+    const PARALLAX_SPEED = 0.35;
+    const MAX_PARALLAX_SHIFT = 160;
+    let parallaxTicking = false;
+
+    function updateParallaxBg() {
+      if (!parallaxBg) return;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const shift = Math.min(scrollY * PARALLAX_SPEED, MAX_PARALLAX_SHIFT);
+      parallaxBg.style.transform = `translate3d(0, ${-shift}px, 0)`;
+      parallaxTicking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!parallaxTicking) {
+        parallaxTicking = true;
+        requestAnimationFrame(updateParallaxBg);
+      }
+    }, { passive: true });
+
+    updateParallaxBg();
 
     const iconBack = document.getElementById("icon-back");
     const iconFront = document.getElementById("icon-front");
