@@ -57,12 +57,20 @@
       z-index: 20;
     }
 
-    .brand {
+    .header-left {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       text-decoration: none;
       color: #1c1c1c;
+      flex-shrink: 0;
     }
 
     .brand-badge {
@@ -85,10 +93,52 @@
     }
 
     .brand-name {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
       letter-spacing: 0.03em;
       color: #1c1c1c;
+      white-space: nowrap;
+    }
+
+    .sub-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background-color: var(--ink-dark);
+      color: var(--neon-green);
+      border: 1px solid rgba(0, 255, 0, 0.55);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sub-badge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 10px rgba(0, 255, 0, 0.3);
+    }
+
+    .sub-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--neon-green);
+      box-shadow: 0 0 6px var(--neon-green);
+    }
+
+    @media (max-width: 420px) {
+      .brand-name {
+        font-size: 0.9rem;
+      }
+      .sub-badge {
+        padding: 3px 7px;
+        font-size: 0.66rem;
+      }
     }
 
     .hamburger-btn {
@@ -102,6 +152,7 @@
       justify-content: center;
       gap: 5px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .hamburger-btn span {
@@ -927,12 +978,18 @@
 <body>
 
   <header class="top-header">
-    <a href="#top" class="brand">
-      <div class="brand-badge">
-        <img src="無題582_20260307102346.png" alt="">
-      </div>
-      <span class="brand-name">スイカWebサイト</span>
-    </a>
+    <div class="header-left">
+      <a href="#top" class="brand">
+        <div class="brand-badge">
+          <img src="無題582_20260307102346.png" alt="">
+        </div>
+        <span class="brand-name">スイカWebサイト</span>
+      </a>
+      <a href="https://youtube.com/@suikachan_0706?si=M7hR2y91gcGr-omc" target="_blank" rel="noopener noreferrer" class="sub-badge" id="header-sub-badge">
+        <span class="sub-badge-dot"></span>
+        <span id="header-sub-count">YT --</span>
+      </a>
+    </div>
     <button class="hamburger-btn" id="hamburger-btn" aria-label="メニュー">
       <span></span>
       <span></span>
@@ -1083,6 +1140,10 @@
   </footer>
 
   <script>
+    const YOUTUBE_API_KEY = "YOUR_YOUTUBE_API_KEY";
+    const YOUTUBE_HANDLE = "Suikachan_0706";
+    const SUB_STORAGE_KEY = "SUIKA_YT_SUB_CACHE_V1";
+
     const iconImages = [
       "無題450_20260303091043.png",
       "166_20260117061154.png",
@@ -1101,9 +1162,74 @@
     const iconCircle = document.getElementById("icon-circle");
     const logoMarquee = document.getElementById("logo-marquee");
     const logoTrack = document.getElementById("logo-track");
+    const headerSubCount = document.getElementById("header-sub-count");
     let currentIndex = 0;
     let isIntroUnlocked = false;
     let isHoverPaused = false;
+
+    function getCurrentSlotKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      const slot = date.getHours() >= 12 ? "12" : "00";
+      return `${y}-${m}-${d}-${slot}`;
+    }
+
+    function formatSubscriberCount(rawCount) {
+      const num = Number(rawCount);
+      if (!Number.isFinite(num)) return null;
+      return `${num.toLocaleString("ja-JP")}人`;
+    }
+
+    function renderSubCount(formatted) {
+      if (formatted) {
+        headerSubCount.textContent = `YT ${formatted}`;
+      }
+    }
+
+    async function syncSubscriberCount() {
+      let cached = null;
+      try {
+        cached = JSON.parse(localStorage.getItem(SUB_STORAGE_KEY) || "null");
+      } catch (_) {
+        cached = null;
+      }
+
+      if (cached && cached.formatted) {
+        renderSubCount(cached.formatted);
+      }
+
+      const currentSlot = getCurrentSlotKey();
+      if (cached && cached.slot === currentSlot && cached.formatted) {
+        return;
+      }
+
+      if (!YOUTUBE_API_KEY || YOUTUBE_API_KEY === "YOUR_YOUTUBE_API_KEY") {
+        return;
+      }
+
+      try {
+        const endpoint = `https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=${encodeURIComponent(YOUTUBE_HANDLE)}&key=${encodeURIComponent(YOUTUBE_API_KEY)}`;
+        const res = await fetch(endpoint);
+        if (!res.ok) return;
+        const data = await res.json();
+        const item = data.items && data.items[0];
+        const rawSub = item && item.statistics ? item.statistics.subscriberCount : null;
+        if (rawSub === null || rawSub === undefined) return;
+
+        const formatted = formatSubscriberCount(rawSub);
+        if (!formatted) return;
+
+        renderSubCount(formatted);
+        localStorage.setItem(SUB_STORAGE_KEY, JSON.stringify({
+          slot: currentSlot,
+          formatted,
+          updatedAt: Date.now()
+        }));
+      } catch (_) {}
+    }
+
+    syncSubscriberCount();
 
     if (iconImages.length > 0) {
       iconFront.src = iconImages[0];
