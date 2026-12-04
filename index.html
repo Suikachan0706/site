@@ -8,6 +8,8 @@
   <style>
     :root {
       --neon-green: #00ff00;
+      --neon-soft: rgba(0, 255, 0, 0.22);
+      --ink-dark: #111315;
       --default-bg: #f6f4ef;
       --header-height: 56px;
       --frame-gap: 16px;
@@ -47,7 +49,7 @@
       right: 0;
       height: var(--header-height);
       background-color: #ffffff;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      border-bottom: 1px solid rgba(17, 19, 21, 0.1);
       padding: 0 16px;
       display: flex;
       align-items: center;
@@ -72,6 +74,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      border: 1px solid rgba(17, 19, 21, 0.12);
     }
 
     .brand-badge img {
@@ -125,7 +128,7 @@
     .drawer-backdrop {
       position: fixed;
       inset: var(--header-height) 0 0 0;
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(17, 19, 21, 0.38);
       z-index: 15;
       opacity: 0;
       pointer-events: none;
@@ -144,7 +147,7 @@
       bottom: 0;
       width: min(72vw, 260px);
       background-color: #ffffff;
-      border-left: 1px solid rgba(0, 0, 0, 0.1);
+      border-left: 1px solid rgba(17, 19, 21, 0.1);
       padding: 20px;
       display: flex;
       flex-direction: column;
@@ -169,7 +172,7 @@
     }
 
     .drawer-menu a:hover {
-      background-color: rgba(0, 255, 0, 0.18);
+      background-color: var(--neon-soft);
     }
 
     .hero-section {
@@ -183,8 +186,8 @@
         -45deg,
         transparent 0px,
         transparent 15px,
-        rgba(180, 255, 180, 0.55) 15px,
-        rgba(180, 255, 180, 0.55) 30px
+        rgba(246, 244, 239, 0.42) 15px,
+        rgba(246, 244, 239, 0.42) 30px
       );
       display: flex;
       align-items: center;
@@ -197,7 +200,8 @@
       width: calc(100% - (var(--frame-gap) * 2));
       height: calc(100% - (var(--frame-gap) * 2));
       background-color: var(--neon-green);
-      border: 1px solid rgba(28, 28, 28, 0.25);
+      border: 1.5px solid rgba(17, 19, 21, 0.28);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
       overflow: hidden;
     }
 
@@ -214,7 +218,7 @@
       align-items: center;
       justify-content: center;
       gap: clamp(14px, 2.4vh, 24px);
-      padding-bottom: 44px;
+      padding-bottom: 46px;
       overflow: hidden;
       clip-path: circle(0px at 50% 50%);
       animation: irisExpand 1.35s cubic-bezier(0.25, 0.9, 0.35, 1) 0.52s forwards;
@@ -405,9 +409,9 @@
       padding: 0;
       overflow: hidden;
       background-color: #ffffff;
-      border: 1.5px solid rgba(28, 28, 28, 0.14);
+      border: 1.5px solid rgba(17, 19, 21, 0.16);
       border-radius: 10px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 3px 10px rgba(17, 19, 21, 0.08);
       text-decoration: none;
       flex-shrink: 0;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -427,26 +431,57 @@
     }
 
     .sns-plate {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 10px;
       width: min(74vw, 420px);
-      height: clamp(44px, 6.2vh, 56px);
-      background-color: var(--neon-green);
-      color: #111315;
-      border-radius: 10px;
-      box-shadow: 0 4px 14px rgba(0, 255, 0, 0.25);
-      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      height: clamp(44px, 6.2vh, 54px);
+      padding: 0 20px;
+      background-color: var(--ink-dark);
+      color: var(--neon-green);
+      border: 1.5px solid var(--neon-green);
+      border-radius: 12px;
+      box-shadow:
+        0 0 18px rgba(0, 255, 0, 0.24),
+        0 6px 16px rgba(17, 19, 21, 0.16);
+      font-size: clamp(0.95rem, 2.1vw, 1.15rem);
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.12em;
       text-decoration: none;
       flex-shrink: 0;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sns-plate::before,
+    .sns-plate::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.55));
+    }
+
+    .sns-plate::after {
+      background: linear-gradient(270deg, transparent, rgba(0, 255, 0, 0.55));
+    }
+
+    .sns-plate-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--neon-green);
+      box-shadow: 0 0 8px var(--neon-green);
+      flex-shrink: 0;
     }
 
     .sns-plate:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0, 255, 0, 0.45);
+      background-color: #181c19;
+      box-shadow:
+        0 0 26px rgba(0, 255, 0, 0.45),
+        0 8px 20px rgba(17, 19, 21, 0.22);
     }
 
     .scroll-hint {
@@ -454,23 +489,31 @@
       bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.74rem;
+      font-weight: 800;
       letter-spacing: 0.14em;
-      color: rgba(28, 28, 28, 0.55);
+      color: rgba(17, 19, 21, 0.72);
       text-decoration: none;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
+      white-space: nowrap;
+      transition: color 0.2s ease;
       animation: floatHint 2s ease-in-out infinite;
+    }
+
+    .scroll-hint:hover {
+      color: var(--ink-dark);
     }
 
     .scroll-hint span {
       display: block;
-      width: 1px;
-      height: 12px;
-      background-color: rgba(28, 28, 28, 0.45);
+      width: 22px;
+      height: 2px;
+      border-radius: 999px;
+      background-color: var(--neon-green);
+      box-shadow: 0 0 6px rgba(0, 255, 0, 0.5);
     }
 
     @keyframes floatHint {
@@ -494,10 +537,10 @@
 
     .section-block {
       background-color: #ffffff;
-      border: 1px solid rgba(28, 28, 28, 0.12);
+      border: 1px solid rgba(17, 19, 21, 0.12);
       border-radius: 16px;
       padding: 28px 24px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 4px 16px rgba(17, 19, 21, 0.04);
       scroll-margin-top: calc(var(--header-height) + 20px);
     }
 
@@ -535,7 +578,7 @@
 
     .info-card {
       background-color: var(--default-bg);
-      border: 1px solid rgba(28, 28, 28, 0.1);
+      border: 1px solid rgba(17, 19, 21, 0.1);
       border-radius: 12px;
       padding: 16px;
     }
@@ -565,7 +608,7 @@
       gap: 8px;
       padding: 10px 18px;
       border-radius: 999px;
-      background-color: #111315;
+      background-color: var(--ink-dark);
       color: var(--neon-green);
       font-size: 0.9rem;
       font-weight: 700;
@@ -583,7 +626,7 @@
       padding: 24px 16px;
       font-size: 0.8rem;
       color: #6b6b6b;
-      border-top: 1px solid rgba(28, 28, 28, 0.1);
+      border-top: 1px solid rgba(17, 19, 21, 0.1);
     }
   </style>
 </head>
@@ -629,10 +672,14 @@
           <div class="logo-track" id="logo-track"></div>
         </div>
 
-        <a href="#links" class="sns-plate">SNSアカウント</a>
+        <a href="#links" class="sns-plate">
+          <span class="sns-plate-dot"></span>
+          <span>SNSアカウント</span>
+          <span class="sns-plate-dot"></span>
+        </a>
 
         <a href="#about" class="scroll-hint">
-          SCROLL
+          スイカ物語
           <span></span>
         </a>
       </div>
