@@ -380,13 +380,18 @@
       -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
     }
 
+    .logo-marquee.locked .logo-banner {
+      pointer-events: none;
+      cursor: default;
+    }
+
     .logo-track {
       display: flex;
       width: max-content;
-      animation: marqueeFlow 25s linear infinite;
+      will-change: transform;
     }
 
-    .logo-marquee:hover .logo-track {
+    .logo-marquee.intro-done:hover .logo-track {
       animation-play-state: paused;
     }
 
@@ -395,6 +400,22 @@
       align-items: center;
       gap: 22px;
       padding-right: 22px;
+    }
+
+    .logo-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .logo-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #1c1c1c;
+      line-height: 1.1;
     }
 
     .logo-banner {
@@ -610,7 +631,7 @@
           </div>
         </div>
 
-        <div class="logo-marquee">
+        <div class="logo-marquee locked" id="logo-marquee">
           <div class="logo-track" id="logo-track"></div>
         </div>
 
@@ -688,16 +709,131 @@
     const iconFront = document.getElementById("icon-front");
     const introDummyImg = document.getElementById("intro-dummy-img");
     const iconCircle = document.getElementById("icon-circle");
+    const logoMarquee = document.getElementById("logo-marquee");
+    const logoTrack = document.getElementById("logo-track");
     let currentIndex = 0;
+    let isIntroUnlocked = false;
 
     if (iconImages.length > 0) {
       iconFront.src = iconImages[0];
       introDummyImg.src = iconImages[0];
     }
 
-    setTimeout(() => {
-      iconCircle.classList.add("intro-done");
-    }, 3150);
+    function createBannerGroup(isClone) {
+      const group = document.createElement("div");
+      group.className = "logo-group";
+      if (isClone) {
+        group.setAttribute("aria-hidden", "true");
+      }
+
+      const repeatCount = bannerLogos.length < 4 ? 3 : 1;
+      for (let i = 0; i < repeatCount; i++) {
+        bannerLogos.forEach((item) => {
+          const itemWrap = document.createElement("div");
+          itemWrap.className = "logo-item";
+
+          if (!isClone) {
+            const label = document.createElement("span");
+            label.className = "logo-label";
+            label.textContent = "SNSアカウント";
+            itemWrap.appendChild(label);
+          }
+
+          const link = document.createElement("a");
+          link.className = "logo-banner";
+          link.href = item.url;
+          if (item.url.startsWith("http")) {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+          }
+          if (isClone) {
+            link.tabIndex = -1;
+          }
+
+          link.addEventListener("click", (e) => {
+            if (!isIntroUnlocked) {
+              e.preventDefault();
+            }
+          });
+
+          const img = document.createElement("img");
+          img.src = item.img;
+          img.alt = item.alt;
+          link.appendChild(img);
+          itemWrap.appendChild(link);
+          group.appendChild(itemWrap);
+        });
+      }
+      return group;
+    }
+
+    if (bannerLogos.length > 0) {
+      logoTrack.appendChild(createBannerGroup(false));
+      logoTrack.appendChild(createBannerGroup(true));
+    }
+
+    const introDurationMs = 3150;
+    const normalDurationSec = 25;
+    let groupWidth = 0;
+    let marqueeOffset = 0;
+    let lastTimestamp = null;
+    const introStartTime = performance.now();
+
+    function measureGroupWidth() {
+      const firstGroup = logoTrack.querySelector(".logo-group");
+      if (firstGroup) {
+        groupWidth = firstGroup.getBoundingClientRect().width;
+      }
+    }
+
+    requestAnimationFrame(() => {
+      measureGroupWidth();
+      window.addEventListener("resize", measureGroupWidth);
+    });
+
+    function stepMarquee(now) {
+      if (lastTimestamp === null) {
+        lastTimestamp = now;
+      }
+      const dt = Math.min((now - lastTimestamp) / 1000, 0.1);
+      lastTimestamp = now;
+
+      if (groupWidth === 0) {
+        measureGroupWidth();
+      }
+
+      const elapsed = now - introStartTime;
+      const normalSpeed = groupWidth / normalDurationSec;
+      const fastSpeed = normalSpeed * 12;
+
+      let currentSpeed = normalSpeed;
+      if (elapsed < introDurationMs) {
+        const progress = elapsed / introDurationMs;
+        if (progress < 0.72) {
+          currentSpeed = fastSpeed;
+        } else {
+          const decelT = (progress - 0.72) / 0.28;
+          const easeOut = 1 - Math.pow(1 - decelT, 2);
+          currentSpeed = fastSpeed + (normalSpeed - fastSpeed) * easeOut;
+        }
+      }
+
+      if (groupWidth > 0) {
+        marqueeOffset = (marqueeOffset + currentSpeed * dt) % groupWidth;
+        logoTrack.style.transform = `translateX(${-marqueeOffset}px)`;
+      }
+
+      if (elapsed >= introDurationMs && !isIntroUnlocked) {
+        isIntroUnlocked = true;
+        iconCircle.classList.add("intro-done");
+        logoMarquee.classList.remove("locked");
+        logoMarquee.classList.add("intro-done");
+      }
+
+      requestAnimationFrame(stepMarquee);
+    }
+
+    requestAnimationFrame(stepMarquee);
 
     if (iconImages.length > 1) {
       setInterval(() => {
@@ -714,44 +850,6 @@
           currentIndex = nextIndex;
         }, 600);
       }, 5000);
-    }
-
-    const logoTrack = document.getElementById("logo-track");
-
-    function createBannerGroup(isClone) {
-      const group = document.createElement("div");
-      group.className = "logo-group";
-      if (isClone) {
-        group.setAttribute("aria-hidden", "true");
-      }
-
-      const repeatCount = bannerLogos.length < 4 ? 3 : 1;
-      for (let i = 0; i < repeatCount; i++) {
-        bannerLogos.forEach((item) => {
-          const link = document.createElement("a");
-          link.className = "logo-banner";
-          link.href = item.url;
-          if (item.url.startsWith("http")) {
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-          }
-          if (isClone) {
-            link.tabIndex = -1;
-          }
-
-          const img = document.createElement("img");
-          img.src = item.img;
-          img.alt = item.alt;
-          link.appendChild(img);
-          group.appendChild(link);
-        });
-      }
-      return group;
-    }
-
-    if (bannerLogos.length > 0) {
-      logoTrack.appendChild(createBannerGroup(false));
-      logoTrack.appendChild(createBannerGroup(true));
     }
 
     const hamburgerBtn = document.getElementById("hamburger-btn");
