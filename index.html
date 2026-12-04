@@ -232,20 +232,30 @@
       }
     }
 
-    .hero-sub-badge {
+    .hero-sub-wrap {
       position: absolute;
       top: clamp(10px, 2vw, 16px);
       left: clamp(10px, 2vw, 16px);
       z-index: 5;
       display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .hero-sub-badge {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 6px 12px;
       border-radius: 999px;
-      background-color: rgba(17, 19, 21, 0.9);
+      background-color: rgba(17, 19, 21, 0.72);
       color: var(--neon-green);
-      border: 1.5px solid rgba(0, 255, 0, 0.7);
-      box-shadow: 0 4px 14px rgba(17, 19, 21, 0.22);
+      border: 1.5px solid var(--neon-green);
+      box-shadow:
+        0 0 12px rgba(0, 255, 0, 0.55),
+        0 0 24px rgba(0, 255, 0, 0.25),
+        inset 0 0 10px rgba(0, 255, 0, 0.18);
       font-size: clamp(0.72rem, 1.5vw, 0.82rem);
       font-weight: 800;
       letter-spacing: 0.04em;
@@ -256,7 +266,10 @@
 
     .hero-sub-badge:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0, 255, 0, 0.35);
+      box-shadow:
+        0 0 16px rgba(0, 255, 0, 0.8),
+        0 0 32px rgba(0, 255, 0, 0.4),
+        inset 0 0 14px rgba(0, 255, 0, 0.28);
     }
 
     .hero-sub-dot {
@@ -264,8 +277,19 @@
       height: 7px;
       border-radius: 50%;
       background-color: var(--neon-green);
-      box-shadow: 0 0 7px var(--neon-green);
+      box-shadow: 0 0 8px var(--neon-green);
       flex-shrink: 0;
+    }
+
+    .hero-sub-note {
+      padding-left: 6px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: rgba(17, 19, 21, 0.78);
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+      line-height: 1.2;
+      pointer-events: none;
     }
 
     .intro-stage {
@@ -998,10 +1022,13 @@
       </div>
 
       <div class="hero-inner">
-        <a href="https://youtube.com/@suikachan_0706?si=M7hR2y91gcGr-omc" target="_blank" rel="noopener noreferrer" class="hero-sub-badge" id="hero-sub-badge">
-          <span class="hero-sub-dot"></span>
-          <span id="hero-sub-text">YouTube 登録者数</span>
-        </a>
+        <div class="hero-sub-wrap">
+          <a href="https://youtube.com/@suikachan_0706?si=M7hR2y91gcGr-omc" target="_blank" rel="noopener noreferrer" class="hero-sub-badge" id="hero-sub-badge">
+            <span class="hero-sub-dot"></span>
+            <span id="hero-sub-text">YouTube 登録者数</span>
+          </a>
+          <span class="hero-sub-note">毎日0時更新</span>
+        </div>
 
         <div class="icon-circle" id="icon-circle">
           <div class="icon-inner">
@@ -1125,7 +1152,7 @@
   <script>
     const YOUTUBE_API_KEY = "AIzaSyBkHgXMOJgQnUfrXvo4FStBXfGSzotw4Dw";
     const YOUTUBE_CHANNEL_ID = "UCEFc1wFEBrbgHqBndqHN6dQ";
-    const SUB_STORAGE_KEY = "SUIKA_YT_SUB_CACHE_V4";
+    const SUB_STORAGE_KEY = "SUIKA_YT_SUB_CACHE_V5";
 
     const iconImages = [
       "無題450_20260303091043.png",
@@ -1154,8 +1181,7 @@
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, "0");
       const d = String(date.getDate()).padStart(2, "0");
-      const slot = date.getHours() >= 12 ? "12" : "00";
-      return `${y}-${m}-${d}-${slot}`;
+      return `${y}-${m}-${d}-00`;
     }
 
     function formatSubscriberCount(rawCount) {
@@ -1171,6 +1197,7 @@
     }
 
     async function syncSubscriberCount() {
+      const now = new Date();
       let cached = null;
       try {
         cached = JSON.parse(localStorage.getItem(SUB_STORAGE_KEY) || "null");
@@ -1182,7 +1209,11 @@
         renderSubCount(cached.label);
       }
 
-      const currentSlot = getCurrentSlotKey();
+      if (now.getHours() < 0) {
+        return;
+      }
+
+      const currentSlot = getCurrentSlotKey(now);
       if (cached && cached.slot === currentSlot && cached.label) {
         return;
       }
@@ -1280,6 +1311,9 @@
       const firstGroup = logoTrack.querySelector(".logo-group");
       if (firstGroup) {
         groupWidth = firstGroup.getBoundingClientRect().width;
+        if (groupWidth > 0) {
+          marqueeOffset = marqueeOffset % groupWidth;
+        }
       }
     }
 
