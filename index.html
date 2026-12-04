@@ -42,6 +42,45 @@
       user-select: none;
     }
 
+    .site-parallax-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 120vh;
+      background-color: var(--default-bg);
+      background-image: url("スイカと蔓の水彩フレーム.png");
+      background-size: 100% auto;
+      background-position: center top;
+      background-repeat: no-repeat;
+      z-index: 0;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+    }
+
+    @media (min-width: 769px) {
+      .site-parallax-bg {
+        background-image: url("スイカづくしの夏フレーム.png");
+        background-size: 100% auto;
+        background-position: center top;
+      }
+    }
+
+    .lower-dark-veil {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 19, 21, 0.25);
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .lower-dark-veil.active {
+      opacity: 1;
+    }
+
     .top-header {
       position: fixed;
       top: 0;
@@ -175,20 +214,118 @@
       background-color: var(--neon-soft);
     }
 
-    .hero-section {
-      position: relative;
+    .intro-stage {
+      position: fixed;
+      inset: var(--header-height) 0 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background-color: var(--neon-green);
+      z-index: 12;
+      pointer-events: none;
+      animation: introStageHide 0.36s ease 1.48s forwards;
+    }
+
+    .intro-dummy {
+      width: min(74vw, 420px);
+      height: min(74vw, 420px);
+      border-radius: 50%;
+      background-color: var(--default-bg);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .intro-dummy img {
       width: 100%;
-      height: 100vh;
-      height: 100svh;
-      padding-top: var(--header-height);
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: dummyImgFade 0.36s ease 1.42s forwards;
+    }
+
+    .intro-loader {
+      width: min(64vw, 320px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      animation: loaderFade 0.28s ease 1.42s forwards;
+    }
+
+    .intro-loader-label {
+      font-size: 0.84rem;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      color: var(--ink-dark);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .intro-gauge-track {
+      width: 100%;
+      height: 14px;
+      padding: 2px;
+      border-radius: 999px;
+      background-color: rgba(17, 19, 21, 0.85);
+      border: 1.5px solid var(--ink-dark);
+      box-shadow: 0 3px 10px rgba(17, 19, 21, 0.2);
+      overflow: hidden;
+    }
+
+    .intro-gauge-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
       background-color: var(--neon-green);
       background-image: repeating-linear-gradient(
         -45deg,
         transparent 0px,
-        transparent 15px,
-        rgba(246, 244, 239, 0.42) 15px,
-        rgba(246, 244, 239, 0.42) 30px
+        transparent 8px,
+        rgba(246, 244, 239, 0.55) 8px,
+        rgba(246, 244, 239, 0.55) 16px
       );
+      background-size: 22.63px 22.63px;
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.65);
+      animation:
+        gaugeFill 1.38s cubic-bezier(0.22, 0.8, 0.36, 1) 0.06s forwards,
+        gaugeStripeMove 0.45s linear infinite;
+    }
+
+    @keyframes gaugeFill {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    @keyframes gaugeStripeMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 22.63px 0; }
+    }
+
+    @keyframes loaderFade {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(6px); }
+    }
+
+    @keyframes dummyImgFade {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.94); }
+    }
+
+    @keyframes introStageHide {
+      0% { opacity: 1; visibility: visible; }
+      99% { opacity: 0; visibility: visible; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    .hero-section {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      padding-top: var(--header-height);
+      background-color: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -199,19 +336,68 @@
       position: relative;
       width: calc(100% - (var(--frame-gap) * 2));
       height: calc(100% - (var(--frame-gap) * 2));
-      background-color: var(--neon-green);
-      border: 1.5px solid rgba(17, 19, 21, 0.28);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+      background-color: transparent;
+      border: 14px solid var(--neon-green);
+      border-radius: 16px;
+      outline: 2px solid rgba(17, 19, 21, 0.28);
+      box-shadow:
+        inset 0 0 0 2px rgba(17, 19, 21, 0.28),
+        0 0 0 4px rgba(0, 255, 0, 0.25);
       overflow: hidden;
+    }
+
+    .hero-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 10px;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          transparent 0px,
+          transparent 12px,
+          rgba(246, 244, 239, 0.55) 12px,
+          rgba(246, 244, 239, 0.55) 24px
+        ) border-box;
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .hero-green-iris {
+      position: absolute;
+      inset: 0;
+      background-color: var(--neon-green);
+      z-index: 0;
+      pointer-events: none;
+      clip-path: circle(min(37vw, 210px) at 50% 50%);
+      animation: greenIrisExpand 1.35s cubic-bezier(0.25, 0.9, 0.35, 1) 1.78s forwards;
+    }
+
+    @keyframes greenIrisExpand {
+      0% {
+        clip-path: circle(min(37vw, 210px) at 50% 50%);
+        opacity: 1;
+      }
+      80% {
+        opacity: 1;
+      }
+      100% {
+        clip-path: circle(150% at 50% 50%);
+        opacity: 0;
+      }
     }
 
     .hero-inner {
       position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
-      background-color: var(--default-bg);
-      background-size: cover;
-      background-position: center;
+      background-color: transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -224,12 +410,8 @@
     }
 
     @keyframes irisExpand {
-      0% {
-        clip-path: circle(min(37vw, 210px) at 50% 50%);
-      }
-      100% {
-        clip-path: circle(150% at 50% 50%);
-      }
+      0% { clip-path: circle(min(37vw, 210px) at 50% 50%); }
+      100% { clip-path: circle(150% at 50% 50%); }
     }
 
     .hero-brush-top-right {
@@ -400,138 +582,6 @@
       }
     }
 
-    .intro-stage {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      z-index: 6;
-      pointer-events: none;
-      animation: introStageHide 0.36s ease 1.48s forwards;
-    }
-
-    .intro-dummy {
-      width: min(74vw, 420px);
-      height: min(74vw, 420px);
-      border-radius: 50%;
-      background-color: var(--default-bg);
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .intro-dummy img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      animation: dummyImgFade 0.36s ease 1.42s forwards;
-    }
-
-    .intro-loader {
-      width: min(64vw, 320px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      animation: loaderFade 0.28s ease 1.42s forwards;
-    }
-
-    .intro-loader-label {
-      font-size: 0.84rem;
-      font-weight: 900;
-      letter-spacing: 0.22em;
-      color: var(--ink-dark);
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
-    }
-
-    .intro-gauge-track {
-      width: 100%;
-      height: 14px;
-      padding: 2px;
-      border-radius: 999px;
-      background-color: rgba(17, 19, 21, 0.85);
-      border: 1.5px solid var(--ink-dark);
-      box-shadow: 0 3px 10px rgba(17, 19, 21, 0.2);
-      overflow: hidden;
-    }
-
-    .intro-gauge-fill {
-      width: 0%;
-      height: 100%;
-      border-radius: 999px;
-      background-color: var(--neon-green);
-      background-image: repeating-linear-gradient(
-        -45deg,
-        transparent 0px,
-        transparent 8px,
-        rgba(246, 244, 239, 0.55) 8px,
-        rgba(246, 244, 239, 0.55) 16px
-      );
-      background-size: 22.63px 22.63px;
-      box-shadow: 0 0 10px rgba(0, 255, 0, 0.65);
-      animation:
-        gaugeFill 1.38s cubic-bezier(0.22, 0.8, 0.36, 1) 0.06s forwards,
-        gaugeStripeMove 0.45s linear infinite;
-    }
-
-    @keyframes gaugeFill {
-      0% {
-        width: 0%;
-      }
-      100% {
-        width: 100%;
-      }
-    }
-
-    @keyframes gaugeStripeMove {
-      0% {
-        background-position: 0 0;
-      }
-      100% {
-        background-position: 22.63px 0;
-      }
-    }
-
-    @keyframes loaderFade {
-      0% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      100% {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-    }
-
-    @keyframes dummyImgFade {
-      0% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(0.94);
-      }
-    }
-
-    @keyframes introStageHide {
-      0% {
-        opacity: 1;
-        visibility: visible;
-      }
-      99% {
-        opacity: 0;
-        visibility: visible;
-      }
-      100% {
-        opacity: 0;
-        visibility: hidden;
-      }
-    }
-
     .icon-circle {
       width: min(74vw, 420px, 46vh);
       height: min(74vw, 420px, 46vh);
@@ -578,28 +628,14 @@
     }
 
     @keyframes iconRiseBounce {
-      0% {
-        opacity: 1;
-        transform: translateY(72vh);
-      }
-      65% {
-        opacity: 1;
-        transform: translateY(-28px);
-      }
-      85% {
-        opacity: 1;
-        transform: translateY(6px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      0% { opacity: 1; transform: translateY(72vh); }
+      65% { opacity: 1; transform: translateY(-28px); }
+      85% { opacity: 1; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes iconGlowBurst {
-      0% {
-        box-shadow: none;
-      }
+      0% { box-shadow: none; }
       50% {
         box-shadow:
           0 0 42px rgba(0, 255, 0, 0.95),
@@ -629,15 +665,8 @@
       transition: opacity 0.6s ease;
     }
 
-    #icon-back {
-      z-index: 1;
-      opacity: 1;
-    }
-
-    #icon-front {
-      z-index: 2;
-      opacity: 1;
-    }
+    #icon-back { z-index: 1; opacity: 1; }
+    #icon-front { z-index: 2; opacity: 1; }
 
     .logo-marquee {
       position: relative;
@@ -802,15 +831,13 @@
     }
 
     @keyframes floatHint {
-      0%, 100% {
-        transform: translate(-50%, 0);
-      }
-      50% {
-        transform: translate(-50%, 4px);
-      }
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 4px); }
     }
 
     .content-wrapper {
+      position: relative;
+      z-index: 3;
       max-width: 860px;
       margin: 0 auto;
       padding: 64px 20px 96px;
@@ -826,7 +853,7 @@
       border: 1.5px solid rgba(17, 19, 21, 0.14);
       border-radius: 20px;
       padding: 32px 26px;
-      box-shadow: 0 8px 28px rgba(17, 19, 21, 0.05);
+      box-shadow: 0 8px 28px rgba(17, 19, 21, 0.08);
       scroll-margin-top: calc(var(--header-height) + 20px);
       overflow: hidden;
       opacity: 0;
@@ -1067,6 +1094,8 @@
     }
 
     .site-footer {
+      position: relative;
+      z-index: 3;
       background-color: var(--ink-dark);
       color: rgba(246, 244, 239, 0.75);
       text-align: center;
@@ -1093,6 +1122,9 @@
 </head>
 <body>
 
+  <div class="site-parallax-bg" id="site-parallax-bg" aria-hidden="true"></div>
+  <div class="lower-dark-veil" id="lower-dark-veil" aria-hidden="true"></div>
+
   <header class="top-header">
     <a href="#top" class="brand">
       <div class="brand-badge">
@@ -1115,32 +1147,31 @@
     <a href="#links">SNSリンク</a>
   </nav>
 
+  <div class="intro-stage" id="intro-stage">
+    <div class="intro-dummy">
+      <img id="intro-dummy-img" alt="">
+    </div>
+    <div class="intro-loader">
+      <span class="intro-loader-label">LOADING...</span>
+      <div class="intro-gauge-track">
+        <div class="intro-gauge-fill"></div>
+      </div>
+    </div>
+  </div>
+
   <section id="top" class="hero-section">
     <div class="hero-frame">
-      <div class="intro-stage" id="intro-stage">
-        <div class="intro-dummy">
-          <img id="intro-dummy-img" alt="">
-        </div>
-        <div class="intro-loader">
-          <span class="intro-loader-label">LOADING...</span>
-          <div class="intro-gauge-track">
-            <div class="intro-gauge-fill"></div>
-          </div>
-        </div>
-      </div>
+      <div class="hero-green-iris" aria-hidden="true"></div>
 
       <div class="hero-inner">
         <div class="hero-brush-top-right" aria-hidden="true">
           <svg viewBox="0 0 240 120" fill="none">
-            <!-- ス -->
             <path d="M24 30 C52 25, 84 21, 106 20 C94 42, 66 66, 32 82" stroke="#111315" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M64 46 C78 60, 94 74, 110 86" stroke="#111315" stroke-width="10.5" stroke-linecap="round"/>
             <path d="M104 82 L117 92" stroke="#111315" stroke-width="4.5" stroke-linecap="round"/>
-            <!-- イ -->
             <path d="M162 24 C150 42, 136 58, 121 71" stroke="#111315" stroke-width="10.5" stroke-linecap="round"/>
             <path d="M148 44 L148 86" stroke="#111315" stroke-width="11" stroke-linecap="round"/>
             <path d="M148 83 L146 93" stroke="#111315" stroke-width="4" stroke-linecap="round"/>
-            <!-- カ -->
             <path d="M172 43 C188 41, 204 40, 217 41 C215 62, 211 78, 204 87 C199 93, 192 91, 186 85" stroke="#111315" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M196 22 C192 48, 184 70, 171 86" stroke="#111315" stroke-width="10.5" stroke-linecap="round"/>
             <path d="M206 83 L214 92" stroke="#111315" stroke-width="4.5" stroke-linecap="round"/>
@@ -1172,15 +1203,16 @@
           </div>
         </div>
 
-        <div class="logo-marquee locked" id="logo-marquee">
-          <div class="logo-track" id="logo-track"></div>
-        </div>
-
+        <!-- 位置交代：上に「SNSアカウント」ボタン、下に流れているロゴバー -->
         <a href="#links" class="sns-plate">
           <span class="sns-plate-dot"></span>
           <span class="sns-plate-text">SNSアカウント</span>
           <span class="sns-plate-dot"></span>
         </a>
+
+        <div class="logo-marquee locked" id="logo-marquee">
+          <div class="logo-track" id="logo-track"></div>
+        </div>
 
         <a href="#about" class="scroll-hint">
           スイカ物語
@@ -1190,7 +1222,7 @@
     </div>
   </section>
 
-  <main class="content-wrapper">
+  <main class="content-wrapper" id="main-content">
     <section id="about" class="section-block">
       <div class="section-header">
         <span class="section-tag">SUIKA STORY</span>
@@ -1300,6 +1332,42 @@
       { img: "無題719_20261204173843.png", url: "https://www.tiktok.com/@suikachan_0706?_r=1&_t=ZS-9BuyxiCWjlU", alt: "TikTok" },
       { img: "無題719_20261204173847.png", url: "https://x.com/Suikachan_0706", alt: "X" }
     ];
+
+    const parallaxBg = document.getElementById("site-parallax-bg");
+    const lowerDarkVeil = document.getElementById("lower-dark-veil");
+    const mainContent = document.getElementById("main-content");
+    const PARALLAX_SPEED = 0.1;
+    let parallaxTicking = false;
+
+    function updateParallaxAndVeil() {
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      if (parallaxBg) {
+        const shift = scrollY * PARALLAX_SPEED;
+        parallaxBg.style.transform = `translate3d(0, ${-shift}px, 0)`;
+      }
+
+      if (lowerDarkVeil && mainContent) {
+        const rect = mainContent.getBoundingClientRect();
+        const triggerPoint = window.innerHeight * 0.78;
+        if (rect.top < triggerPoint) {
+          lowerDarkVeil.classList.add("active");
+        } else {
+          lowerDarkVeil.classList.remove("active");
+        }
+      }
+
+      parallaxTicking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!parallaxTicking) {
+        parallaxTicking = true;
+        requestAnimationFrame(updateParallaxAndVeil);
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", updateParallaxAndVeil, { passive: true });
+    updateParallaxAndVeil();
 
     const iconBack = document.getElementById("icon-back");
     const iconFront = document.getElementById("icon-front");
