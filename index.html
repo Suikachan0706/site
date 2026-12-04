@@ -1125,8 +1125,8 @@
 
   <script>
     const YOUTUBE_API_KEY = "AIzaSyAWRK_kFZ0p3EuIrrJRUnEmNYN2rY5pOfs";
-    const YOUTUBE_HANDLE = "Suikachan_0706";
-    const SUB_STORAGE_KEY = "SUIKA_YT_SUB_CACHE_V3";
+    const YOUTUBE_CHANNEL_ID = "UCEFc1wFEBrbgHqBndqHN6dQ";
+    const SUB_STORAGE_KEY = "SUIKA_YT_SUB_CACHE_V4";
 
     const iconImages = [
       "無題450_20260303091043.png",
@@ -1188,12 +1188,12 @@
         return;
       }
 
-      if (!YOUTUBE_API_KEY) {
+      if (!YOUTUBE_API_KEY || !YOUTUBE_CHANNEL_ID) {
         return;
       }
 
       try {
-        const endpoint = `https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=${encodeURIComponent(YOUTUBE_HANDLE)}&key=${encodeURIComponent(YOUTUBE_API_KEY)}`;
+        const endpoint = `https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${encodeURIComponent(YOUTUBE_CHANNEL_ID)}&key=${encodeURIComponent(YOUTUBE_API_KEY)}`;
         const res = await fetch(endpoint);
         if (!res.ok) return;
         const data = await res.json();
