@@ -241,6 +241,7 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 5px;
+      pointer-events: none;
     }
 
     .hero-sub-badge {
@@ -248,8 +249,8 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      min-width: 176px;
-      padding: 15px 34px 13px 18px;
+      min-width: 184px;
+      padding: 20px 34px 13px 18px;
       border-radius: 16px;
       background-color: rgba(17, 19, 21, 0.62);
       background-image: repeating-linear-gradient(
@@ -271,52 +272,42 @@
       font-size: 0.98rem;
       font-weight: 900;
       letter-spacing: 0.04em;
-      text-decoration: none;
       white-space: nowrap;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: default;
     }
 
     @media (min-width: 769px) {
       .hero-sub-badge {
-        min-width: 238px;
-        padding: 20px 44px 17px 22px;
+        min-width: 246px;
+        padding: 26px 44px 17px 22px;
         border-radius: 18px;
         font-size: 1.24rem;
         gap: 11px;
       }
     }
 
-    .hero-sub-badge:hover {
-      transform: translateY(-2px);
-      box-shadow:
-        0 0 18px rgba(0, 255, 0, 0.8),
-        0 0 36px rgba(0, 255, 0, 0.36),
-        inset 0 0 16px rgba(0, 255, 0, 0.24);
-    }
-
     .hero-sub-top-tag {
       position: absolute;
-      top: -8px;
+      top: 4px;
       left: 14px;
-      padding: 1px 7px;
+      padding: 1px 8px;
       border-radius: 999px;
-      background-color: var(--ink-dark);
+      background-color: rgba(17, 19, 21, 0.86);
       color: var(--neon-green);
-      border: 1px solid rgba(0, 255, 0, 0.75);
-      font-size: 0.62rem;
+      border: 1px solid rgba(0, 255, 0, 0.65);
+      font-size: 0.76rem;
       font-weight: 900;
       letter-spacing: 0.06em;
       line-height: 1.25;
       text-shadow: none;
-      pointer-events: none;
     }
 
     @media (min-width: 769px) {
       .hero-sub-top-tag {
-        top: -9px;
+        top: 5px;
         left: 18px;
-        padding: 1.5px 9px;
-        font-size: 0.72rem;
+        padding: 2px 10px;
+        font-size: 0.92rem;
       }
     }
 
@@ -352,8 +343,6 @@
       align-items: center;
       justify-content: center;
       transform: rotate(12deg);
-      pointer-events: none;
-      transition: transform 0.2s ease;
     }
 
     @media (min-width: 769px) {
@@ -363,10 +352,6 @@
         width: 34px;
         height: 34px;
       }
-    }
-
-    .hero-sub-badge:hover .suika-stamp {
-      transform: rotate(20deg) scale(1.06);
     }
 
     .suika-stamp svg {
@@ -390,7 +375,6 @@
       color: rgba(17, 19, 21, 0.78);
       text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
       line-height: 1.2;
-      pointer-events: none;
     }
 
     @media (min-width: 769px) {
@@ -1131,7 +1115,7 @@
 
       <div class="hero-inner">
         <div class="hero-sub-wrap">
-          <a href="https://youtube.com/@suikachan_0706?si=M7hR2y91gcGr-omc" target="_blank" rel="noopener noreferrer" class="hero-sub-badge" id="hero-sub-badge">
+          <div class="hero-sub-badge" id="hero-sub-badge">
             <span class="hero-sub-top-tag">Youtub</span>
             <span class="hero-sub-dot"></span>
             <span id="hero-sub-text">YouTube 登録者数</span>
@@ -1144,7 +1128,7 @@
                 <circle cx="14.4" cy="10.8" r="1" fill="#00ff00"/>
               </svg>
             </span>
-          </a>
+          </div>
           <span class="hero-sub-note">毎日0時更新</span>
         </div>
 
