@@ -234,6 +234,7 @@
       background-color: var(--default-bg);
       background-size: cover;
       background-position: center;
+      background-repeat: no-repeat;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -255,13 +256,27 @@
       }
     }
 
+    /* 右上の「スイカ」文字：ロード後に右から薄くフェードイン */
     .hero-brush-top-right {
       position: absolute;
       top: clamp(10px, 2.2vw, 22px);
       right: clamp(12px, 2.4vw, 26px);
       z-index: 5;
       pointer-events: none;
-      transform: rotate(-5deg);
+      opacity: 0;
+      transform: translateX(34px) rotate(-5deg);
+      animation: slideInFromRight 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
+    }
+
+    @keyframes slideInFromRight {
+      0% {
+        opacity: 0;
+        transform: translateX(34px) rotate(-5deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) rotate(-5deg);
+      }
     }
 
     .hero-brush-top-right svg {
@@ -271,6 +286,7 @@
       filter: drop-shadow(0 3px 0 rgba(0, 255, 0, 0.65)) drop-shadow(0 6px 12px rgba(17, 19, 21, 0.22));
     }
 
+    /* 左の登録者数パネル：ロード後に左から薄くフェードイン */
     .hero-sub-wrap {
       position: absolute;
       top: clamp(14px, 2.4vw, 22px);
@@ -281,6 +297,20 @@
       align-items: flex-start;
       gap: 4px;
       pointer-events: none;
+      opacity: 0;
+      transform: translateX(-34px);
+      animation: slideInFromLeft 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
+    }
+
+    @keyframes slideInFromLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-34px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
     }
 
     .hero-sub-badge {
@@ -561,7 +591,6 @@
       }
     }
 
-    /* 中央アイコン：底辺位置を保ったまま正円のまま上へ大きく拡張 */
     .icon-circle {
       width: min(84vw, 480px, 50vh);
       height: min(84vw, 480px, 50vh);
@@ -1219,7 +1248,7 @@
         </div>
       </div>
 
-      <div class="hero-inner">
+      <div class="hero-inner" id="hero-inner">
         <div class="hero-brush-top-right" aria-hidden="true">
           <svg viewBox="0 0 240 120" fill="none">
             <path d="M24 30 C52 25, 84 21, 106 20 C94 42, 66 66, 32 82" stroke="#111315" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1376,6 +1405,10 @@
     const YOUTUBE_CHANNEL_ID = "UCEFc1wFEBrbgHqBndqHN6dQ";
     const SUB_STORAGE_KEY = "SUIKA_YT_SUB_CACHE_V5";
 
+    /* ▼ ヒーローエリアの背景画像（スマホ用・パソコン用をそれぞれ設定してね） */
+    const HERO_BG_MOBILE = "";
+    const HERO_BG_PC = "";
+
     const iconImages = [
       "無題450_20260303091043.png",
       "166_20260117061154.png",
@@ -1387,6 +1420,20 @@
       { img: "無題719_20261204173843.png", url: "https://www.tiktok.com/@suikachan_0706?_r=1&_t=ZS-9BuyxiCWjlU", alt: "TikTok" },
       { img: "無題719_20261204173847.png", url: "https://x.com/Suikachan_0706", alt: "X" }
     ];
+
+    const heroInner = document.getElementById("hero-inner");
+    function applyHeroBackground() {
+      if (!heroInner) return;
+      const isPc = window.innerWidth >= 769;
+      const selectedBg = isPc ? (HERO_BG_PC || HERO_BG_MOBILE) : (HERO_BG_MOBILE || HERO_BG_PC);
+      if (selectedBg) {
+        heroInner.style.backgroundImage = `url("${selectedBg}")`;
+      } else {
+        heroInner.style.backgroundImage = "none";
+      }
+    }
+    applyHeroBackground();
+    window.addEventListener("resize", applyHeroBackground, { passive: true });
 
     const INTRO_IRIS_END_MS = 3130;
     const introInputBlocker = document.getElementById("intro-input-blocker");
