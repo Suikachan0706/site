@@ -917,7 +917,7 @@
       background-color: rgba(17, 19, 21, 0.25);
     }
 
-    /* 下の説明エリア：2枚並びで横スワイプ＆ドット切り替え */
+    /* 下の説明エリア：PCは2個並び、スマホは1個ずつ表示 */
     .content-wrapper {
       position: relative;
       z-index: 2;
@@ -937,48 +937,39 @@
       scrollbar-width: none;
       -ms-overflow-style: none;
       padding: 6px 2px 14px;
-      cursor: grab;
     }
 
     .chapter-carousel-track::-webkit-scrollbar {
       display: none;
     }
 
-    .chapter-carousel-track.dragging {
-      cursor: grabbing;
-      scroll-snap-type: none;
-    }
-
-    /* 2枚並べる幅（PC・スマホともに2つ並んで見える設計） */
+    /* PC：2個並べて表示 */
     .section-block {
       position: relative;
       flex: 0 0 calc((100% - 20px) / 2);
-      min-width: 280px;
       scroll-snap-align: start;
       background-color: #ffffff;
       border: 1.5px solid rgba(17, 19, 21, 0.14);
       border-radius: 20px;
-      padding: 28px 22px;
+      padding: 28px 24px;
       box-shadow: 0 8px 28px rgba(17, 19, 21, 0.08);
       overflow: hidden;
-      opacity: 1;
-      transform: none;
     }
 
+    /* スマホ：1個ずつ表示 */
     @media (max-width: 768px) {
       .content-wrapper {
-        padding: 44px 12px 76px;
+        padding: 44px 16px 76px;
       }
 
       .chapter-carousel-track {
-        gap: 12px;
+        gap: 14px;
       }
 
       .section-block {
-        flex: 0 0 calc((100% - 12px) / 2);
-        min-width: 168px;
-        padding: 20px 14px;
-        border-radius: 16px;
+        flex: 0 0 100%;
+        padding: 24px 18px;
+        border-radius: 18px;
       }
     }
 
@@ -1012,12 +1003,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 900;
       letter-spacing: 0.12em;
       color: var(--neon-green);
       background-color: var(--ink-dark);
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       border: 1px solid rgba(0, 255, 0, 0.5);
     }
@@ -1032,14 +1023,14 @@
     }
 
     .section-sub {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       color: rgba(17, 19, 21, 0.55);
     }
 
     .section-title {
-      font-size: clamp(1.05rem, 2.4vw, 1.55rem);
+      font-size: clamp(1.2rem, 2.5vw, 1.55rem);
       font-weight: 900;
       margin-bottom: 12px;
       letter-spacing: 0.03em;
@@ -1053,8 +1044,8 @@
     }
 
     .section-text {
-      font-size: clamp(0.8rem, 1.6vw, 0.95rem);
-      line-height: 1.8;
+      font-size: 0.92rem;
+      line-height: 1.85;
       color: #2f3330;
     }
 
@@ -1067,7 +1058,7 @@
       border: 1.5px solid rgba(0, 255, 0, 0.45);
       box-shadow: 0 6px 20px rgba(17, 19, 21, 0.14);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
     }
 
@@ -1087,14 +1078,14 @@
     }
 
     .profile-stat-value {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #ffffff;
     }
 
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 12px;
       margin-top: 18px;
     }
@@ -1104,7 +1095,7 @@
       background-color: var(--default-bg);
       border: 1.5px solid rgba(17, 19, 21, 0.1);
       border-radius: 14px;
-      padding: 14px;
+      padding: 15px 14px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -1132,20 +1123,21 @@
     }
 
     .info-card h3 {
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 800;
       color: var(--ink-dark);
     }
 
     .info-card p {
-      font-size: 0.8rem;
-      line-height: 1.65;
+      font-size: 0.82rem;
+      line-height: 1.68;
       color: #454946;
     }
 
-    .link-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    /* 各SNSアカウントは並べず単体で1つずつ配置＋アイコン画像付き */
+    .sns-single-list {
+      display: flex;
+      flex-direction: column;
       gap: 12px;
       margin-top: 18px;
     }
@@ -1154,8 +1146,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 14px;
+      gap: 14px;
+      padding: 14px 16px;
       border-radius: 14px;
       background-color: var(--ink-dark);
       color: #ffffff;
@@ -1165,39 +1157,67 @@
     }
 
     .link-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: var(--neon-green);
       box-shadow: 0 6px 20px rgba(0, 255, 0, 0.3);
+    }
+
+    .link-card-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .link-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #ffffff;
+      border: 1px solid rgba(0, 255, 0, 0.45);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .link-card-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .link-card-info {
       display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0;
     }
 
     .link-card-name {
-      font-size: 0.92rem;
+      font-size: 0.98rem;
       font-weight: 900;
       color: var(--neon-green);
       letter-spacing: 0.04em;
     }
 
     .link-card-desc {
-      font-size: 0.72rem;
-      color: rgba(246, 244, 239, 0.75);
+      font-size: 0.78rem;
+      color: rgba(246, 244, 239, 0.78);
     }
 
     .link-card-arrow {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background-color: rgba(0, 255, 0, 0.14);
       color: var(--neon-green);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 900;
       flex-shrink: 0;
       transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
@@ -1301,9 +1321,9 @@
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
   <nav class="drawer-menu" id="drawer-menu">
     <a href="#top">ホーム</a>
-    <a href="#about" data-chapter-slide="0">スイカ物語</a>
-    <a href="#works" data-chapter-slide="0">活動・作品</a>
-    <a href="#links" data-chapter-slide="1">SNSリンク</a>
+    <a href="#about" data-chapter-target="about">スイカ物語</a>
+    <a href="#works" data-chapter-target="works">活動・作品</a>
+    <a href="#links" data-chapter-target="links">SNSリンク</a>
   </nav>
 
   <section id="top" class="hero-section">
@@ -1364,13 +1384,13 @@
           <div class="logo-track" id="logo-track"></div>
         </div>
 
-        <a href="#main-content" data-chapter-slide="1" class="sns-plate">
+        <a href="#main-content" data-chapter-target="links" class="sns-plate">
           <span class="sns-plate-dot"></span>
           <span class="sns-plate-text">SNSアカウント</span>
           <span class="sns-plate-dot"></span>
         </a>
 
-        <a href="#main-content" data-chapter-slide="0" class="scroll-hint">
+        <a href="#main-content" data-chapter-target="about" class="scroll-hint">
           スイカ物語
           <span></span>
         </a>
@@ -1442,25 +1462,42 @@
         <p class="section-text">
           最新の動画や制作の進捗、ちょっとしたつぶやきは各SNSで発信しています。気になるところからぜひ覗いてみてください。
         </p>
-        <div class="link-grid">
+        <div class="sns-single-list">
           <a href="https://youtube.com/@suikachan_0706?si=M7hR2y91gcGr-omc" target="_blank" rel="noopener noreferrer" class="link-card">
-            <div class="link-card-info">
-              <span class="link-card-name">YouTube</span>
-              <span class="link-card-desc">メイン動画・実験企画</span>
+            <div class="link-card-left">
+              <div class="link-card-icon">
+                <img src="無題719_20261204173827.png" alt="YouTubeアイコン">
+              </div>
+              <div class="link-card-info">
+                <span class="link-card-name">YouTube</span>
+                <span class="link-card-desc">メイン動画・実験企画</span>
+              </div>
             </div>
             <span class="link-card-arrow">↗</span>
           </a>
+
           <a href="https://www.tiktok.com/@suikachan_0706?_r=1&_t=ZS-9BuyxiCWjlU" target="_blank" rel="noopener noreferrer" class="link-card">
-            <div class="link-card-info">
-              <span class="link-card-name">TikTok</span>
-              <span class="link-card-desc">サクッと見れるショート動画</span>
+            <div class="link-card-left">
+              <div class="link-card-icon">
+                <img src="無題719_20261204173843.png" alt="TikTokアイコン">
+              </div>
+              <div class="link-card-info">
+                <span class="link-card-name">TikTok</span>
+                <span class="link-card-desc">サクッと見れるショート動画</span>
+              </div>
             </div>
             <span class="link-card-arrow">↗</span>
           </a>
+
           <a href="https://x.com/Suikachan_0706" target="_blank" rel="noopener noreferrer" class="link-card">
-            <div class="link-card-info">
-              <span class="link-card-name">X (Twitter)</span>
-              <span class="link-card-desc">日常のつぶやき・お知らせ</span>
+            <div class="link-card-left">
+              <div class="link-card-icon">
+                <img src="無題719_20261204173847.png" alt="Xアイコン">
+              </div>
+              <div class="link-card-info">
+                <span class="link-card-name">X (Twitter)</span>
+                <span class="link-card-desc">日常のつぶやき・お知らせ</span>
+              </div>
             </div>
             <span class="link-card-arrow">↗</span>
           </a>
@@ -1468,10 +1505,7 @@
       </section>
     </div>
 
-    <div class="chapter-dots" id="chapter-dots" role="tablist" aria-label="チャプター切り替え">
-      <button type="button" class="chapter-dot-btn active" data-slide-index="0" aria-label="1ページ目（CHAPTER 01・02）"></button>
-      <button type="button" class="chapter-dot-btn" data-slide-index="1" aria-label="2ページ目（CHAPTER 02・03）"></button>
-    </div>
+    <div class="chapter-dots" id="chapter-dots" role="tablist" aria-label="チャプター切り替え"></div>
   </main>
 
   <footer class="site-footer">
@@ -1484,9 +1518,9 @@
     const YOUTUBE_CHANNEL_ID = "UCEFc1wFEBrbgHqBndqHN6dQ";
     const SUB_STORAGE_KEY = "SUIKA_YT_SUB_CACHE_V5";
 
-    /* ▼ ヒーローエリアの背景画像（スマホ用・パソコン用をそれぞれ設定してね） */
-    const HERO_BG_MOBILE = "";
-    const HERO_BG_PC = "";
+    /* ヒーローエリアの背景画像 */
+    const HERO_BG_MOBILE = "淡いクリーム色の羊皮紙テクスチャ.png";
+    const HERO_BG_PC = "淡いクリーム色の羊皮紙テクスチャ~2.jpg";
 
     const iconImages = [
       "無題450_20260303091043.png",
@@ -1505,11 +1539,7 @@
       if (!heroInner) return;
       const isPc = window.innerWidth >= 769;
       const selectedBg = isPc ? (HERO_BG_PC || HERO_BG_MOBILE) : (HERO_BG_MOBILE || HERO_BG_PC);
-      if (selectedBg) {
-        heroInner.style.backgroundImage = `url("${selectedBg}")`;
-      } else {
-        heroInner.style.backgroundImage = "none";
-      }
+      heroInner.style.backgroundImage = selectedBg ? `url("${selectedBg}")` : "none";
     }
     applyHeroBackground();
     window.addEventListener("resize", applyHeroBackground, { passive: true });
@@ -1834,60 +1864,92 @@
     hamburgerBtn.addEventListener("click", toggleMenu);
     drawerBackdrop.addEventListener("click", toggleMenu);
 
-    /* チャプター2枚並び：横スワイプ＆ドット（・ ・ ・）切り替え */
+    /* チャプター切り替え：PCは2個並び（2ドット）、スマホは1個ずつ（3ドット） */
     const carouselTrack = document.getElementById("chapter-carousel-track");
-    const chapterDots = Array.from(document.querySelectorAll(".chapter-dot-btn"));
+    const chapterDotsWrap = document.getElementById("chapter-dots");
     const chapterCards = carouselTrack ? Array.from(carouselTrack.querySelectorAll(".section-block")) : [];
+    let chapterDotButtons = [];
+    let slidePositions = [0];
 
-    function getSlideScrollLeft(slideIndex) {
-      if (!carouselTrack) return 0;
+    function computeSlidePositions() {
+      if (!carouselTrack || chapterCards.length === 0) return;
+      const isMobile = window.innerWidth <= 768;
       const maxScroll = Math.max(0, carouselTrack.scrollWidth - carouselTrack.clientWidth);
-      if (slideIndex <= 0) return 0;
-      if (slideIndex >= chapterDots.length - 1) return maxScroll;
-      const targetCard = chapterCards[slideIndex];
-      return targetCard ? Math.min(maxScroll, targetCard.offsetLeft) : maxScroll;
+
+      if (isMobile) {
+        slidePositions = chapterCards.map((card) => Math.min(maxScroll, card.offsetLeft));
+      } else {
+        /* 3枚のカードを2枚ずつ見る場合：先頭（01・02）と末尾（02・03）の2ポジション */
+        slidePositions = maxScroll > 0 ? [0, maxScroll] : [0];
+      }
+
+      if (chapterDotsWrap) {
+        chapterDotsWrap.innerHTML = "";
+        chapterDotButtons = slidePositions.map((_, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chapter-dot-btn";
+          btn.setAttribute("aria-label", `${idx + 1}番目のスライドへ移動`);
+          btn.addEventListener("click", () => goToSlideIndex(idx));
+          chapterDotsWrap.appendChild(btn);
+          return btn;
+        });
+      }
+
+      syncDotWithScroll();
     }
 
     function setActiveDot(index) {
-      chapterDots.forEach((dot, i) => {
-        dot.classList.toggle("active", i === index);
+      chapterDotButtons.forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
       });
     }
 
-    function goToChapterSlide(slideIndex) {
-      if (!carouselTrack) return;
-      const clamped = Math.max(0, Math.min(chapterDots.length - 1, slideIndex));
+    function goToSlideIndex(index) {
+      if (!carouselTrack || slidePositions.length === 0) return;
+      const clamped = Math.max(0, Math.min(slidePositions.length - 1, index));
       carouselTrack.scrollTo({
-        left: getSlideScrollLeft(clamped),
+        left: slidePositions[clamped],
         behavior: "smooth"
       });
       setActiveDot(clamped);
     }
 
-    chapterDots.forEach((dot) => {
-      dot.addEventListener("click", () => {
-        const idx = Number(dot.dataset.slideIndex || "0");
-        goToChapterSlide(idx);
-      });
-    });
-
-    if (carouselTrack && chapterDots.length > 1) {
-      carouselTrack.addEventListener("scroll", () => {
-        const maxScroll = carouselTrack.scrollWidth - carouselTrack.clientWidth;
-        if (maxScroll <= 0) {
-          setActiveDot(0);
-          return;
+    function syncDotWithScroll() {
+      if (!carouselTrack || slidePositions.length === 0) return;
+      const currentLeft = carouselTrack.scrollLeft;
+      let closestIdx = 0;
+      let minDiff = Infinity;
+      slidePositions.forEach((pos, idx) => {
+        const diff = Math.abs(currentLeft - pos);
+        if (diff < minDiff) {
+          minDiff = diff;
+          closestIdx = idx;
         }
-        const ratio = carouselTrack.scrollLeft / maxScroll;
-        const activeIdx = Math.round(ratio * (chapterDots.length - 1));
-        setActiveDot(Math.max(0, Math.min(chapterDots.length - 1, activeIdx)));
-      }, { passive: true });
+      });
+      setActiveDot(closestIdx);
     }
 
-    document.querySelectorAll("[data-chapter-slide]").forEach((el) => {
+    if (carouselTrack) {
+      carouselTrack.addEventListener("scroll", syncDotWithScroll, { passive: true });
+    }
+
+    window.addEventListener("resize", () => {
+      computeSlidePositions();
+    }, { passive: true });
+
+    requestAnimationFrame(() => {
+      computeSlidePositions();
+    });
+
+    document.querySelectorAll("[data-chapter-target]").forEach((el) => {
       el.addEventListener("click", () => {
-        const slideIdx = Number(el.dataset.chapterSlide || "0");
-        setTimeout(() => goToChapterSlide(slideIdx), 120);
+        const targetId = el.dataset.chapterTarget;
+        const cardIdx = chapterCards.findIndex((c) => c.id === targetId);
+        if (cardIdx < 0) return;
+        const isMobile = window.innerWidth <= 768;
+        const desiredSlide = isMobile ? cardIdx : (cardIdx >= 2 ? 1 : 0);
+        setTimeout(() => goToSlideIndex(desiredSlide), 140);
       });
     });
 
