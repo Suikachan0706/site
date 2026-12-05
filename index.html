@@ -256,7 +256,6 @@
       }
     }
 
-    /* 右上の「スイカ」文字：ロード後に右から薄くフェードイン */
     .hero-brush-top-right {
       position: absolute;
       top: clamp(10px, 2.2vw, 22px);
@@ -286,7 +285,6 @@
       filter: drop-shadow(0 3px 0 rgba(0, 255, 0, 0.65)) drop-shadow(0 6px 12px rgba(17, 19, 21, 0.22));
     }
 
-    /* 左の登録者数パネル：ロード後に左から薄くフェードイン */
     .hero-sub-wrap {
       position: absolute;
       top: clamp(14px, 2.4vw, 22px);
@@ -919,35 +917,69 @@
       background-color: rgba(17, 19, 21, 0.25);
     }
 
+    /* 下の説明エリア：2枚並びで横スワイプ＆ドット切り替え */
     .content-wrapper {
       position: relative;
       z-index: 2;
-      max-width: 860px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 64px 20px 96px;
-      display: flex;
-      flex-direction: column;
-      gap: 44px;
+      scroll-margin-top: calc(var(--header-height) + 16px);
       user-select: text;
     }
 
+    .chapter-carousel-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 6px 2px 14px;
+      cursor: grab;
+    }
+
+    .chapter-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chapter-carousel-track.dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+    }
+
+    /* 2枚並べる幅（PC・スマホともに2つ並んで見える設計） */
     .section-block {
       position: relative;
+      flex: 0 0 calc((100% - 20px) / 2);
+      min-width: 280px;
+      scroll-snap-align: start;
       background-color: #ffffff;
       border: 1.5px solid rgba(17, 19, 21, 0.14);
       border-radius: 20px;
-      padding: 32px 26px;
+      padding: 28px 22px;
       box-shadow: 0 8px 28px rgba(17, 19, 21, 0.08);
-      scroll-margin-top: calc(var(--header-height) + 20px);
       overflow: hidden;
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 1;
+      transform: none;
     }
 
-    .section-block.visible {
-      opacity: 1;
-      transform: translateY(0);
+    @media (max-width: 768px) {
+      .content-wrapper {
+        padding: 44px 12px 76px;
+      }
+
+      .chapter-carousel-track {
+        gap: 12px;
+      }
+
+      .section-block {
+        flex: 0 0 calc((100% - 12px) / 2);
+        min-width: 168px;
+        padding: 20px 14px;
+        border-radius: 16px;
+      }
     }
 
     .section-block::before {
@@ -972,20 +1004,20 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .section-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 900;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       color: var(--neon-green);
       background-color: var(--ink-dark);
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid rgba(0, 255, 0, 0.5);
     }
@@ -1000,16 +1032,16 @@
     }
 
     .section-sub {
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 800;
       letter-spacing: 0.08em;
-      color: rgba(17, 19, 21, 0.45);
+      color: rgba(17, 19, 21, 0.55);
     }
 
     .section-title {
-      font-size: clamp(1.3rem, 3vw, 1.65rem);
+      font-size: clamp(1.05rem, 2.4vw, 1.55rem);
       font-weight: 900;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       letter-spacing: 0.03em;
       color: var(--ink-dark);
       line-height: 1.35;
@@ -1021,50 +1053,50 @@
     }
 
     .section-text {
-      font-size: 0.96rem;
-      line-height: 1.9;
+      font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+      line-height: 1.8;
       color: #2f3330;
     }
 
     .profile-box {
-      margin-top: 22px;
-      padding: 20px;
+      margin-top: 18px;
+      padding: 16px;
       border-radius: 14px;
       background-color: var(--ink-dark);
       color: #f6f4ef;
       border: 1.5px solid rgba(0, 255, 0, 0.45);
       box-shadow: 0 6px 20px rgba(17, 19, 21, 0.14);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
     }
 
     .profile-stat {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      padding-left: 12px;
+      gap: 3px;
+      padding-left: 10px;
       border-left: 3px solid var(--neon-green);
     }
 
     .profile-stat-label {
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       color: var(--neon-green);
     }
 
     .profile-stat-value {
-      font-size: 0.96rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: #ffffff;
     }
 
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-      margin-top: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
     }
 
     .info-card {
@@ -1072,15 +1104,15 @@
       background-color: var(--default-bg);
       border: 1.5px solid rgba(17, 19, 21, 0.1);
       border-radius: 14px;
-      padding: 20px 18px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .info-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-color: var(--ink-dark);
       box-shadow: 0 8px 20px rgba(17, 19, 21, 0.08);
     }
@@ -1089,41 +1121,41 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 30px;
-      height: 22px;
+      width: 28px;
+      height: 20px;
       border-radius: 6px;
       background-color: var(--ink-dark);
       color: var(--neon-green);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 900;
       letter-spacing: 0.08em;
     }
 
     .info-card h3 {
-      font-size: 1.04rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--ink-dark);
     }
 
     .info-card p {
-      font-size: 0.88rem;
-      line-height: 1.72;
+      font-size: 0.8rem;
+      line-height: 1.65;
       color: #454946;
     }
 
     .link-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-top: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
     }
 
     .link-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 16px 18px;
+      gap: 10px;
+      padding: 14px;
       border-radius: 14px;
       background-color: var(--ink-dark);
       color: #ffffff;
@@ -1141,31 +1173,31 @@
     .link-card-info {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .link-card-name {
-      font-size: 1rem;
+      font-size: 0.92rem;
       font-weight: 900;
       color: var(--neon-green);
       letter-spacing: 0.04em;
     }
 
     .link-card-desc {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: rgba(246, 244, 239, 0.75);
     }
 
     .link-card-arrow {
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background-color: rgba(0, 255, 0, 0.14);
       color: var(--neon-green);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 900;
       flex-shrink: 0;
       transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
@@ -1175,6 +1207,46 @@
       background-color: var(--neon-green);
       color: var(--ink-dark);
       transform: translate(2px, -2px);
+    }
+
+    /* ドット（・ ・ ・）切り替えインジケーター */
+    .chapter-dots {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 10px 18px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 999px;
+      background-color: rgba(17, 19, 21, 0.85);
+      border: 1.5px solid rgba(0, 255, 0, 0.45);
+      box-shadow: 0 6px 18px rgba(17, 19, 21, 0.18);
+    }
+
+    .chapter-dot-btn {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background-color: rgba(246, 244, 239, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .chapter-dot-btn:hover {
+      transform: scale(1.2);
+      background-color: rgba(246, 244, 239, 0.75);
+    }
+
+    .chapter-dot-btn.active {
+      width: 26px;
+      border-radius: 999px;
+      background-color: var(--neon-green);
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.75);
     }
 
     .site-footer {
@@ -1229,9 +1301,9 @@
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
   <nav class="drawer-menu" id="drawer-menu">
     <a href="#top">ホーム</a>
-    <a href="#about">スイカ物語</a>
-    <a href="#works">活動・作品</a>
-    <a href="#links">SNSリンク</a>
+    <a href="#about" data-chapter-slide="0">スイカ物語</a>
+    <a href="#works" data-chapter-slide="0">活動・作品</a>
+    <a href="#links" data-chapter-slide="1">SNSリンク</a>
   </nav>
 
   <section id="top" class="hero-section">
@@ -1292,13 +1364,13 @@
           <div class="logo-track" id="logo-track"></div>
         </div>
 
-        <a href="#links" class="sns-plate">
+        <a href="#main-content" data-chapter-slide="1" class="sns-plate">
           <span class="sns-plate-dot"></span>
           <span class="sns-plate-text">SNSアカウント</span>
           <span class="sns-plate-dot"></span>
         </a>
 
-        <a href="#about" class="scroll-hint">
+        <a href="#main-content" data-chapter-slide="0" class="scroll-hint">
           スイカ物語
           <span></span>
         </a>
@@ -1307,92 +1379,99 @@
   </section>
 
   <main class="content-wrapper" id="main-content">
-    <section id="about" class="section-block">
-      <div class="section-header">
-        <span class="section-tag">SUIKA STORY</span>
-        <span class="section-sub">CHAPTER 01</span>
-      </div>
-      <h2 class="section-title">生きた伝説<span class="accent">「スイカ」</span>とは</h2>
-      <p class="section-text">
-        ふと頭に浮かんだ「これ試したらどうなるんだろう？」を、そのまま形にしてしまうクリエイター・スイカの拠点です。動画の実験企画から、ブラウザで遊べるミニゲーム、思わず二度見するネタまで、思いつきと行動力だけで突き進む記録をここにまとめています。
-      </p>
-      <div class="profile-box">
-        <div class="profile-stat">
-          <span class="profile-stat-label">IDENTITY</span>
-          <span class="profile-stat-value">生きた伝説「スイカ」</span>
+    <div class="chapter-carousel-track" id="chapter-carousel-track">
+      <section id="about" class="section-block">
+        <div class="section-header">
+          <span class="section-tag">SUIKA STORY</span>
+          <span class="section-sub">CHAPTER 01</span>
         </div>
-        <div class="profile-stat">
-          <span class="profile-stat-label">THEME COLOR</span>
-          <span class="profile-stat-value">ネオングリーン（#00FF00）</span>
+        <h2 class="section-title">生きた伝説<span class="accent">「スイカ」</span>とは</h2>
+        <p class="section-text">
+          ふと頭に浮かんだ「これ試したらどうなるんだろう？」を、そのまま形にしてしまうクリエイター・スイカの拠点です。動画の実験企画から、ブラウザで遊べるミニゲーム、思わず二度見するネタまで、思いつきと行動力だけで突き進む記録をここにまとめています。
+        </p>
+        <div class="profile-box">
+          <div class="profile-stat">
+            <span class="profile-stat-label">IDENTITY</span>
+            <span class="profile-stat-value">生きた伝説「スイカ」</span>
+          </div>
+          <div class="profile-stat">
+            <span class="profile-stat-label">THEME COLOR</span>
+            <span class="profile-stat-value">ネオングリーン（#00FF00）</span>
+          </div>
+          <div class="profile-stat">
+            <span class="profile-stat-label">STYLE</span>
+            <span class="profile-stat-value">思いついたら即実験・即制作</span>
+          </div>
         </div>
-        <div class="profile-stat">
-          <span class="profile-stat-label">STYLE</span>
-          <span class="profile-stat-value">思いついたら即実験・即制作</span>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="works" class="section-block">
-      <div class="section-header">
-        <span class="section-tag">WORKS &amp; LAB</span>
-        <span class="section-sub">CHAPTER 02</span>
-      </div>
-      <h2 class="section-title">やっていること・<span class="accent">制作ジャンル</span></h2>
-      <p class="section-text">
-        ジャンルに縛られず、面白いと思ったものを片っ端から形にしています。新しい企画や公開物が増えたらここも随時アップデートしていきます。
-      </p>
-      <div class="card-grid">
-        <div class="info-card">
-          <span class="card-num">01</span>
-          <h3>動画・検証実験</h3>
-          <p>日常のちょっとした疑問や無茶なアイデアを本気で検証する動画・ショート企画を投稿中。</p>
+      <section id="works" class="section-block">
+        <div class="section-header">
+          <span class="section-tag">WORKS &amp; LAB</span>
+          <span class="section-sub">CHAPTER 02</span>
         </div>
-        <div class="info-card">
-          <span class="card-num">02</span>
-          <h3>ゲーム・Web制作</h3>
-          <p>ブラウザでそのまま遊べるミニゲームや、仲間内で盛り上がるオリジナルWebツールを開発。</p>
+        <h2 class="section-title">やっていること・<span class="accent">制作ジャンル</span></h2>
+        <p class="section-text">
+          ジャンルに縛られず、面白いと思ったものを片っ端から形にしています。新しい企画や公開物が増えたらここも随時アップデートしていきます。
+        </p>
+        <div class="card-grid">
+          <div class="info-card">
+            <span class="card-num">01</span>
+            <h3>動画・検証実験</h3>
+            <p>日常のちょっとした疑問や無茶なアイデアを本気で検証する動画・ショート企画を投稿中。</p>
+          </div>
+          <div class="info-card">
+            <span class="card-num">02</span>
+            <h3>ゲーム・Web制作</h3>
+            <p>ブラウザでそのまま遊べるミニゲームや、仲間内で盛り上がるオリジナルWebツールを開発。</p>
+          </div>
+          <div class="info-card">
+            <span class="card-num">03</span>
+            <h3>イラスト・デザイン</h3>
+            <p>アイコンやバナー、ネオングリーンを基調にしたオリジナルビジュアルの制作。</p>
+          </div>
         </div>
-        <div class="info-card">
-          <span class="card-num">03</span>
-          <h3>イラスト・デザイン</h3>
-          <p>アイコンやバナー、ネオングリーンを基調にしたオリジナルビジュアルの制作。</p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="links" class="section-block">
-      <div class="section-header">
-        <span class="section-tag">OFFICIAL SNS</span>
-        <span class="section-sub">CHAPTER 03</span>
-      </div>
-      <h2 class="section-title">各種<span class="accent">SNSアカウント</span></h2>
-      <p class="section-text">
-        最新の動画や制作の進捗、ちょっとしたつぶやきは各SNSで発信しています。気になるところからぜひ覗いてみてください。
-      </p>
-      <div class="link-grid">
-        <a href="https://youtube.com/@suikachan_0706?si=M7hR2y91gcGr-omc" target="_blank" rel="noopener noreferrer" class="link-card">
-          <div class="link-card-info">
-            <span class="link-card-name">YouTube</span>
-            <span class="link-card-desc">メイン動画・実験企画</span>
-          </div>
-          <span class="link-card-arrow">↗</span>
-        </a>
-        <a href="https://www.tiktok.com/@suikachan_0706?_r=1&_t=ZS-9BuyxiCWjlU" target="_blank" rel="noopener noreferrer" class="link-card">
-          <div class="link-card-info">
-            <span class="link-card-name">TikTok</span>
-            <span class="link-card-desc">サクッと見れるショート動画</span>
-          </div>
-          <span class="link-card-arrow">↗</span>
-        </a>
-        <a href="https://x.com/Suikachan_0706" target="_blank" rel="noopener noreferrer" class="link-card">
-          <div class="link-card-info">
-            <span class="link-card-name">X (Twitter)</span>
-            <span class="link-card-desc">日常のつぶやき・お知らせ</span>
-          </div>
-          <span class="link-card-arrow">↗</span>
-        </a>
-      </div>
-    </section>
+      <section id="links" class="section-block">
+        <div class="section-header">
+          <span class="section-tag">OFFICIAL SNS</span>
+          <span class="section-sub">CHAPTER 03</span>
+        </div>
+        <h2 class="section-title">各種<span class="accent">SNSアカウント</span></h2>
+        <p class="section-text">
+          最新の動画や制作の進捗、ちょっとしたつぶやきは各SNSで発信しています。気になるところからぜひ覗いてみてください。
+        </p>
+        <div class="link-grid">
+          <a href="https://youtube.com/@suikachan_0706?si=M7hR2y91gcGr-omc" target="_blank" rel="noopener noreferrer" class="link-card">
+            <div class="link-card-info">
+              <span class="link-card-name">YouTube</span>
+              <span class="link-card-desc">メイン動画・実験企画</span>
+            </div>
+            <span class="link-card-arrow">↗</span>
+          </a>
+          <a href="https://www.tiktok.com/@suikachan_0706?_r=1&_t=ZS-9BuyxiCWjlU" target="_blank" rel="noopener noreferrer" class="link-card">
+            <div class="link-card-info">
+              <span class="link-card-name">TikTok</span>
+              <span class="link-card-desc">サクッと見れるショート動画</span>
+            </div>
+            <span class="link-card-arrow">↗</span>
+          </a>
+          <a href="https://x.com/Suikachan_0706" target="_blank" rel="noopener noreferrer" class="link-card">
+            <div class="link-card-info">
+              <span class="link-card-name">X (Twitter)</span>
+              <span class="link-card-desc">日常のつぶやき・お知らせ</span>
+            </div>
+            <span class="link-card-arrow">↗</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <div class="chapter-dots" id="chapter-dots" role="tablist" aria-label="チャプター切り替え">
+      <button type="button" class="chapter-dot-btn active" data-slide-index="0" aria-label="1ページ目（CHAPTER 01・02）"></button>
+      <button type="button" class="chapter-dot-btn" data-slide-index="1" aria-label="2ページ目（CHAPTER 02・03）"></button>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -1406,8 +1485,8 @@
     const SUB_STORAGE_KEY = "SUIKA_YT_SUB_CACHE_V5";
 
     /* ▼ ヒーローエリアの背景画像（スマホ用・パソコン用をそれぞれ設定してね） */
-    const HERO_BG_MOBILE = "淡いクリーム色の羊皮紙テクスチャ.jpg";
-    const HERO_BG_PC = "淡いクリーム色の羊皮紙テクスチャ~2.jpg";
+    const HERO_BG_MOBILE = "";
+    const HERO_BG_PC = "";
 
     const iconImages = [
       "無題450_20260303091043.png",
@@ -1755,6 +1834,63 @@
     hamburgerBtn.addEventListener("click", toggleMenu);
     drawerBackdrop.addEventListener("click", toggleMenu);
 
+    /* チャプター2枚並び：横スワイプ＆ドット（・ ・ ・）切り替え */
+    const carouselTrack = document.getElementById("chapter-carousel-track");
+    const chapterDots = Array.from(document.querySelectorAll(".chapter-dot-btn"));
+    const chapterCards = carouselTrack ? Array.from(carouselTrack.querySelectorAll(".section-block")) : [];
+
+    function getSlideScrollLeft(slideIndex) {
+      if (!carouselTrack) return 0;
+      const maxScroll = Math.max(0, carouselTrack.scrollWidth - carouselTrack.clientWidth);
+      if (slideIndex <= 0) return 0;
+      if (slideIndex >= chapterDots.length - 1) return maxScroll;
+      const targetCard = chapterCards[slideIndex];
+      return targetCard ? Math.min(maxScroll, targetCard.offsetLeft) : maxScroll;
+    }
+
+    function setActiveDot(index) {
+      chapterDots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+      });
+    }
+
+    function goToChapterSlide(slideIndex) {
+      if (!carouselTrack) return;
+      const clamped = Math.max(0, Math.min(chapterDots.length - 1, slideIndex));
+      carouselTrack.scrollTo({
+        left: getSlideScrollLeft(clamped),
+        behavior: "smooth"
+      });
+      setActiveDot(clamped);
+    }
+
+    chapterDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const idx = Number(dot.dataset.slideIndex || "0");
+        goToChapterSlide(idx);
+      });
+    });
+
+    if (carouselTrack && chapterDots.length > 1) {
+      carouselTrack.addEventListener("scroll", () => {
+        const maxScroll = carouselTrack.scrollWidth - carouselTrack.clientWidth;
+        if (maxScroll <= 0) {
+          setActiveDot(0);
+          return;
+        }
+        const ratio = carouselTrack.scrollLeft / maxScroll;
+        const activeIdx = Math.round(ratio * (chapterDots.length - 1));
+        setActiveDot(Math.max(0, Math.min(chapterDots.length - 1, activeIdx)));
+      }, { passive: true });
+    }
+
+    document.querySelectorAll("[data-chapter-slide]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const slideIdx = Number(el.dataset.chapterSlide || "0");
+        setTimeout(() => goToChapterSlide(slideIdx), 120);
+      });
+    });
+
     drawerMenu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         if (drawerMenu.classList.contains("open")) {
@@ -1762,21 +1898,6 @@
         }
       });
     });
-
-    const sectionBlocks = document.querySelectorAll(".section-block");
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            sectionObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.14 }
-    );
-
-    sectionBlocks.forEach((block) => sectionObserver.observe(block));
   </script>
 </body>
 </html>
