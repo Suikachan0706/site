@@ -837,15 +837,13 @@
       z-index: 2;
     }
 
-    /* ボタン＆看板の枠線付き文字スタイル */
+    /* フラットな枠線付き文字（立体感・影なし） */
     .sns-plate-text,
     .section-divider-banner span {
       color: #ffffff;
-      -webkit-text-stroke: 3.2px var(--ink-dark);
+      -webkit-text-stroke: 2.6px var(--ink-dark);
       paint-order: stroke fill;
-      text-shadow:
-        0 2px 0 var(--ink-dark),
-        0 3px 6px rgba(17, 19, 21, 0.35);
+      text-shadow: none;
       line-height: 1.2;
     }
 
@@ -855,7 +853,7 @@
       border-radius: 50%;
       background-color: #ffffff;
       border: 1.5px solid var(--ink-dark);
-      box-shadow: 0 1px 3px rgba(17, 19, 21, 0.45);
+      box-shadow: none;
       flex-shrink: 0;
     }
 
@@ -932,7 +930,7 @@
       border-radius: 50%;
       background-color: #ffffff;
       border: 1.5px solid var(--ink-dark);
-      box-shadow: 0 1px 3px rgba(17, 19, 21, 0.45);
+      box-shadow: none;
     }
 
     .scroll-hint {
