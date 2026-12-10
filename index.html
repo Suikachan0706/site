@@ -760,15 +760,15 @@
       display: block;
     }
 
-    /* 流れてるバーの下：PCは左に「おすすめ動画」・右に「SNSアカウント」横並び / スマホは上下2段で独立配置 */
+    /* 流れてるバーの下：PCは横幅を広く取ってゆったり配置 / スマホはそのままの縦2段 */
     .hero-action-row {
       position: relative;
       z-index: 4;
-      width: min(88vw, 660px);
+      width: min(92vw, 960px);
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 16px;
+      justify-content: space-between;
+      gap: 36px;
       flex-shrink: 0;
     }
 
@@ -776,6 +776,7 @@
       .hero-action-row {
         width: min(76vw, 380px);
         flex-direction: column;
+        justify-content: center;
         gap: 10px;
       }
     }
@@ -788,15 +789,16 @@
       gap: 10px;
       flex: 1 1 0;
       min-width: 0;
-      height: clamp(40px, 5.4vh, 48px);
-      padding: 0 18px;
-      background-color: transparent;
+      height: clamp(42px, 5.4vh, 50px);
+      padding: 0 22px;
+      background-color: rgba(255, 255, 255, 0.72);
       color: var(--ink-dark);
       border: 1.5px solid rgba(17, 19, 21, 0.55);
       border-radius: 12px;
       box-shadow: 0 4px 14px rgba(17, 19, 21, 0.12);
-      font-size: clamp(0.92rem, 1.9vw, 1.08rem);
-      font-weight: 900;
+      font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(0.95rem, 1.5vw, 1.06rem);
+      font-weight: 800;
       letter-spacing: 0.08em;
       text-decoration: none;
       white-space: nowrap;
@@ -818,7 +820,7 @@
       position: absolute;
       inset: 0;
       z-index: 0;
-      opacity: 0.48;
+      opacity: 0.45;
       background-color: var(--neon-green);
       background-image: repeating-linear-gradient(
         -45deg,
@@ -838,11 +840,8 @@
 
     .sns-plate-text {
       color: var(--ink-dark);
-      -webkit-text-stroke: 0.4px rgba(255, 255, 255, 0.75);
-      text-shadow:
-        0 0 10px rgba(255, 255, 255, 0.95),
-        0 0 20px rgba(255, 255, 255, 0.85),
-        0 1px 2px rgba(255, 255, 255, 1);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+      line-height: 1.2;
     }
 
     .sns-plate-dot {
@@ -1496,7 +1495,6 @@
           <div class="logo-track" id="logo-track"></div>
         </div>
 
-        <!-- PC：左におすすめ動画・右にSNSアカウント / スマホ：上におすすめ動画・下にSNSアカウント（別々の独立ボタン） -->
         <div class="hero-action-row">
           <a href="#videos" class="sns-plate">
             <span class="sns-plate-dot"></span>
@@ -1580,7 +1578,6 @@
       <button type="button" class="chapter-dot-btn" data-slide-index="1" aria-label="CHAPTER 02"></button>
     </div>
 
-    <!-- おすすめ動画（独立セクション） -->
     <section id="videos" class="section-block independent-block">
       <div class="section-header">
         <span class="section-tag">PICKUP MOVIES</span>
@@ -1593,7 +1590,6 @@
       <div class="yt-three-grid" id="yt-three-grid"></div>
     </section>
 
-    <!-- 各種SNSアカウント（独立セクション） -->
     <section id="links" class="section-block independent-block">
       <div class="section-header">
         <span class="section-tag">OFFICIAL SNS</span>
@@ -1656,7 +1652,6 @@
     const YOUTUBE_CHANNEL_ID = "UCEFc1wFEBrbgHqBndqHN6dQ";
     const SUB_STORAGE_KEY = "SUIKA_YT_SUB_CACHE_V5";
 
-    /* 横3つ並べるYouTube動画 */
     const PICKUP_VIDEOS = [
       {
         url: "https://youtu.be/sFwVaZZ2muk?si=q4sdyLJf9I3_9ohK",
@@ -1738,7 +1733,6 @@
     }
     renderPickupVideos();
 
-    /* ヒーローエリアの背景画像 */
     const HERO_BG_MOBILE = "淡いクリーム色の羊皮紙テクスチャ.png";
     const HERO_BG_PC = "淡いクリーム色の羊皮紙テクスチャ~2.jpg";
 
