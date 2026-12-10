@@ -791,13 +791,13 @@
       height: clamp(42px, 5.4vh, 50px);
       padding: 0 22px;
       background-color: rgba(255, 255, 255, 0.72);
-      color: var(--ink-dark);
+      color: #ffffff;
       border: 1.5px solid rgba(17, 19, 21, 0.55);
       border-radius: 12px;
       box-shadow: 0 4px 14px rgba(17, 19, 21, 0.12);
       font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: clamp(0.95rem, 1.5vw, 1.06rem);
-      font-weight: 800;
+      font-weight: 900;
       letter-spacing: 0.08em;
       text-decoration: none;
       white-space: nowrap;
@@ -837,9 +837,15 @@
       z-index: 2;
     }
 
-    .sns-plate-text {
-      color: var(--ink-dark);
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    /* ボタン＆看板の枠線付き文字スタイル */
+    .sns-plate-text,
+    .section-divider-banner span {
+      color: #ffffff;
+      -webkit-text-stroke: 3.2px var(--ink-dark);
+      paint-order: stroke fill;
+      text-shadow:
+        0 2px 0 var(--ink-dark),
+        0 3px 6px rgba(17, 19, 21, 0.35);
       line-height: 1.2;
     }
 
@@ -847,8 +853,9 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background-color: var(--ink-dark);
-      box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+      background-color: #ffffff;
+      border: 1.5px solid var(--ink-dark);
+      box-shadow: 0 1px 3px rgba(17, 19, 21, 0.45);
       flex-shrink: 0;
     }
 
@@ -876,7 +883,7 @@
       font-size: 1rem;
       font-weight: 900;
       letter-spacing: 0.12em;
-      color: var(--ink-dark);
+      color: #ffffff;
       overflow: hidden;
       scroll-margin-top: calc(var(--header-height) + 28px);
     }
@@ -923,7 +930,9 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background-color: var(--ink-dark);
+      background-color: #ffffff;
+      border: 1.5px solid var(--ink-dark);
+      box-shadow: 0 1px 3px rgba(17, 19, 21, 0.45);
     }
 
     .scroll-hint {
