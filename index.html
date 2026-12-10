@@ -760,7 +760,6 @@
       display: block;
     }
 
-    /* 流れてるバーの下：PCは横幅を広く取ってゆったり配置 / スマホはそのままの縦2段 */
     .hero-action-row {
       position: relative;
       z-index: 4;
@@ -859,6 +858,57 @@
       box-shadow:
         0 0 22px rgba(0, 255, 0, 0.35),
         0 6px 18px rgba(17, 19, 21, 0.18);
+    }
+
+    /* 画像にある「• SNSアカウント •」の独立見出しバナー */
+    .section-divider-banner {
+      position: relative;
+      margin-top: 28px;
+      width: 100%;
+      height: 46px;
+      border-radius: 14px;
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(17, 19, 21, 0.45);
+      box-shadow: 0 6px 18px rgba(17, 19, 21, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: var(--ink-dark);
+      overflow: hidden;
+    }
+
+    .section-divider-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.5;
+      background-color: var(--neon-green);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent 0px,
+        transparent 14px,
+        rgba(246, 244, 239, 0.6) 14px,
+        rgba(246, 244, 239, 0.6) 28px
+      );
+      pointer-events: none;
+    }
+
+    .section-divider-banner span,
+    .section-divider-banner i {
+      position: relative;
+      z-index: 1;
+      font-style: normal;
+    }
+
+    .section-divider-banner i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--ink-dark);
     }
 
     .scroll-hint {
@@ -1019,7 +1069,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .section-tag {
@@ -1055,7 +1105,7 @@
     .section-title {
       font-size: clamp(1.2rem, 2.5vw, 1.55rem);
       font-weight: 900;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       letter-spacing: 0.03em;
       color: var(--ink-dark);
       line-height: 1.35;
@@ -1066,14 +1116,15 @@
       padding: 0 3px;
     }
 
+    /* サクッと1行で読める説明文 */
     .section-text {
-      font-size: 0.92rem;
-      line-height: 1.85;
-      color: #2f3330;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #3a3e3b;
     }
 
     .profile-box {
-      margin-top: 18px;
+      margin-top: 16px;
       padding: 16px;
       border-radius: 14px;
       background-color: var(--ink-dark);
@@ -1110,7 +1161,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 12px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .info-card {
@@ -1118,7 +1169,7 @@
       background-color: var(--default-bg);
       border: 1.5px solid rgba(17, 19, 21, 0.1);
       border-radius: 14px;
-      padding: 15px 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -1146,14 +1197,14 @@
     }
 
     .info-card h3 {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 800;
       color: var(--ink-dark);
     }
 
     .info-card p {
-      font-size: 0.82rem;
-      line-height: 1.68;
+      font-size: 0.8rem;
+      line-height: 1.55;
       color: #454946;
     }
 
@@ -1197,7 +1248,7 @@
     }
 
     .yt-three-grid {
-      margin-top: 18px;
+      margin-top: 16px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
@@ -1246,7 +1297,7 @@
     .yt-video-caption {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
       padding: 0 2px;
     }
 
@@ -1258,12 +1309,12 @@
 
     .yt-video-desc {
       font-size: 0.76rem;
-      line-height: 1.55;
+      line-height: 1.45;
       color: #454946;
     }
 
     .yt-video-watch-link {
-      margin-top: auto;
+      margin-top: 2px;
       align-self: flex-start;
       font-size: 0.75rem;
       font-weight: 800;
@@ -1281,15 +1332,19 @@
     }
 
     .independent-block {
-      margin-top: 28px;
+      margin-top: 16px;
       scroll-margin-top: calc(var(--header-height) + 20px);
+    }
+
+    .videos-block {
+      margin-top: 28px;
     }
 
     .sns-single-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .link-card {
@@ -1298,10 +1353,11 @@
       justify-content: space-between;
       gap: 14px;
       padding: 14px 16px;
-      border-radius: 14px;
-      background-color: var(--ink-dark);
+      border-radius: 16px;
+      background-color: #0b0d0e;
       color: #ffffff;
-      border: 1.5px solid rgba(0, 255, 0, 0.45);
+      border: 1.5px solid rgba(0, 255, 0, 0.5);
+      box-shadow: 0 4px 16px rgba(0, 255, 0, 0.12);
       text-decoration: none;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -1309,23 +1365,23 @@
     .link-card:hover {
       transform: translateY(-2px);
       border-color: var(--neon-green);
-      box-shadow: 0 6px 20px rgba(0, 255, 0, 0.3);
+      box-shadow: 0 6px 22px rgba(0, 255, 0, 0.32);
     }
 
     .link-card-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       min-width: 0;
     }
 
     .link-card-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
       overflow: hidden;
-      background-color: #ffffff;
-      border: 1px solid rgba(0, 255, 0, 0.45);
+      background-color: #16191c;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -1347,35 +1403,33 @@
     }
 
     .link-card-name {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 900;
       color: var(--neon-green);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
 
     .link-card-desc {
-      font-size: 0.78rem;
-      color: rgba(246, 244, 239, 0.78);
+      font-size: 0.8rem;
+      color: rgba(246, 244, 239, 0.82);
     }
 
     .link-card-arrow {
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background-color: rgba(0, 255, 0, 0.14);
-      color: var(--neon-green);
+      background-color: var(--neon-green);
+      color: var(--ink-dark);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 900;
       flex-shrink: 0;
-      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.2s ease;
     }
 
     .link-card:hover .link-card-arrow {
-      background-color: var(--neon-green);
-      color: var(--ink-dark);
       transform: translate(2px, -2px);
     }
 
@@ -1525,9 +1579,7 @@
           <span class="section-sub">CHAPTER 01</span>
         </div>
         <h2 class="section-title">生きた伝説<span class="accent">「スイカ」</span>とは</h2>
-        <p class="section-text">
-          ふと頭に浮かんだ「これ試したらどうなるんだろう？」を、そのまま形にしてしまうクリエイター・スイカの拠点です。動画の実験企画から、ブラウザで遊べるミニゲーム、思わず二度見するネタまで、思いつきと行動力だけで突き進む記録をここにまとめています。
-        </p>
+        <p class="section-text">思いつきをそのまま形にする実験クリエイターの拠点。</p>
         <div class="profile-box">
           <div class="profile-stat">
             <span class="profile-stat-label">IDENTITY</span>
@@ -1550,24 +1602,22 @@
           <span class="section-sub">CHAPTER 02</span>
         </div>
         <h2 class="section-title">やっていること・<span class="accent">制作ジャンル</span></h2>
-        <p class="section-text">
-          ジャンルに縛られず、面白いと思ったものを片っ端から形にしています。新しい企画や公開物が増えたらここも随時アップデートしていきます。
-        </p>
+        <p class="section-text">面白そうな企画・ゲーム・デザインを気ままに制作中。</p>
         <div class="card-grid">
           <div class="info-card">
             <span class="card-num">01</span>
             <h3>動画・検証実験</h3>
-            <p>日常のちょっとした疑問や無茶なアイデアを本気で検証する動画・ショート企画を投稿中。</p>
+            <p>気になるネタを本気で検証。</p>
           </div>
           <div class="info-card">
             <span class="card-num">02</span>
             <h3>ゲーム・Web制作</h3>
-            <p>ブラウザでそのまま遊べるミニゲームや、仲間内で盛り上がるオリジナルWebツールを開発。</p>
+            <p>遊べるミニゲームやWebツール。</p>
           </div>
           <div class="info-card">
             <span class="card-num">03</span>
             <h3>イラスト・デザイン</h3>
-            <p>アイコンやバナー、ネオングリーンを基調にしたオリジナルビジュアルの制作。</p>
+            <p>アイコンやオリジナル素材。</p>
           </div>
         </div>
       </section>
@@ -1578,17 +1628,21 @@
       <button type="button" class="chapter-dot-btn" data-slide-index="1" aria-label="CHAPTER 02"></button>
     </div>
 
-    <section id="videos" class="section-block independent-block">
+    <section id="videos" class="section-block independent-block videos-block">
       <div class="section-header">
         <span class="section-tag">PICKUP MOVIES</span>
         <span class="section-sub">YOUTUBE</span>
       </div>
       <h2 class="section-title">おすすめ<span class="accent">動画</span></h2>
-      <p class="section-text">
-        ピックアップ動画3本をまとめています。この場ですぐ再生することも、YouTubeで開くこともできます。
-      </p>
+      <p class="section-text">まず見てほしいピックアップ3本。</p>
       <div class="yt-three-grid" id="yt-three-grid"></div>
     </section>
+
+    <div class="section-divider-banner" aria-hidden="true">
+      <i></i>
+      <span>SNSアカウント</span>
+      <i></i>
+    </div>
 
     <section id="links" class="section-block independent-block">
       <div class="section-header">
@@ -1596,9 +1650,7 @@
         <span class="section-sub">SOCIAL LINKS</span>
       </div>
       <h2 class="section-title">各種<span class="accent">SNSアカウント</span></h2>
-      <p class="section-text">
-        最新の動画や制作の進捗、ちょっとしたつぶやきは各SNSで発信しています。気になるところからぜひ覗いてみてください。
-      </p>
+      <p class="section-text">各SNSの公式アカウントはこちら。</p>
       <div class="sns-single-list">
         <a href="https://youtube.com/@suikachan_0706?si=M7hR2y91gcGr-omc" target="_blank" rel="noopener noreferrer" class="link-card">
           <div class="link-card-left">
@@ -1656,17 +1708,17 @@
       {
         url: "https://youtu.be/sFwVaZZ2muk?si=q4sdyLJf9I3_9ohK",
         title: "動画 01",
-        desc: "ピックアップ動画の説明をここに入れられるよ。"
+        desc: "サクッと見れるおすすめ企画。"
       },
       {
         url: "https://youtu.be/xVl_yM3wRFs?si=xuFGxAessSMqpmhu",
         title: "動画 02",
-        desc: "ピックアップ動画の説明をここに入れられるよ。"
+        desc: "注目の検証・実験動画。"
       },
       {
         url: "https://youtu.be/15nWJsBnGKI?si=yxNxcC4G0XDhAl3T",
         title: "動画 03",
-        desc: "ピックアップ動画の説明をここに入れられるよ。"
+        desc: "ぜひチェックしてほしい1本。"
       }
     ];
 
