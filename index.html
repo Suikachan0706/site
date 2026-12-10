@@ -260,6 +260,7 @@
       position: absolute;
       top: clamp(10px, 2.2vw, 22px);
       right: clamp(12px, 2.4vw, 26px);
+      left: auto;
       z-index: 5;
       pointer-events: none;
       opacity: 0;
@@ -278,6 +279,17 @@
       }
     }
 
+    @keyframes slideInFromLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-34px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
     .hero-brush-top-right svg {
       width: clamp(92px, 16vw, 152px);
       height: auto;
@@ -289,6 +301,7 @@
       position: absolute;
       top: clamp(14px, 2.4vw, 22px);
       left: clamp(12px, 2.2vw, 20px);
+      right: auto;
       z-index: 5;
       display: inline-flex;
       flex-direction: column;
@@ -298,17 +311,6 @@
       opacity: 0;
       transform: translateX(-34px);
       animation: slideInFromLeft 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
-    }
-
-    @keyframes slideInFromLeft {
-      0% {
-        opacity: 0;
-        transform: translateX(-34px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0);
-      }
     }
 
     .hero-sub-badge {
@@ -342,19 +344,57 @@
       cursor: default;
     }
 
+    /* PCでは左上にスイカ・右上に登録者数を反転配置＆拡大 */
     @media (min-width: 769px) {
+      .hero-brush-top-right {
+        top: clamp(18px, 2.8vw, 32px);
+        left: clamp(24px, 3.8vw, 56px);
+        right: auto;
+        transform: translateX(-34px) rotate(-5deg);
+        animation: slideInFromLeftBrush 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
+      }
+
+      @keyframes slideInFromLeftBrush {
+        0% {
+          opacity: 0;
+          transform: translateX(-34px) rotate(-5deg);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0) rotate(-5deg);
+        }
+      }
+
+      .hero-brush-top-right svg {
+        width: clamp(150px, 16vw, 215px);
+      }
+
       .hero-sub-wrap {
-        top: auto;
-        left: clamp(20px, 3.6vw, 56px);
-        bottom: clamp(148px, 20vh, 192px);
+        top: clamp(20px, 3vw, 34px);
+        right: clamp(24px, 3.8vw, 56px);
+        left: auto;
+        align-items: flex-end;
+        transform: translateX(34px);
+        animation: slideInFromRightSub 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
+      }
+
+      @keyframes slideInFromRightSub {
+        0% {
+          opacity: 0;
+          transform: translateX(34px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
       }
 
       .hero-sub-badge {
-        min-width: 244px;
-        padding: 20px 32px 15px 18px;
-        border-radius: 18px;
-        font-size: 1.14rem;
-        gap: 10px;
+        min-width: 292px;
+        padding: 24px 40px 18px 22px;
+        border-radius: 20px;
+        font-size: 1.32rem;
+        gap: 12px;
       }
     }
 
@@ -377,10 +417,10 @@
 
     @media (min-width: 769px) {
       .hero-sub-top-tag {
-        top: -13px;
-        left: 16px;
-        padding: 1.5px 10px;
-        font-size: 0.96rem;
+        top: -15px;
+        left: 18px;
+        padding: 2px 12px;
+        font-size: 1.08rem;
       }
     }
 
@@ -395,8 +435,8 @@
 
     @media (min-width: 769px) {
       .hero-sub-dot {
-        width: 9px;
-        height: 9px;
+        width: 11px;
+        height: 11px;
       }
     }
 
@@ -420,10 +460,10 @@
 
     @media (min-width: 769px) {
       .suika-stamp {
-        right: -12px;
-        bottom: -11px;
-        width: 32px;
-        height: 32px;
+        right: -14px;
+        bottom: -13px;
+        width: 38px;
+        height: 38px;
       }
     }
 
@@ -435,8 +475,8 @@
 
     @media (min-width: 769px) {
       .suika-stamp svg {
-        width: 22px;
-        height: 22px;
+        width: 26px;
+        height: 26px;
       }
     }
 
@@ -452,8 +492,9 @@
 
     @media (min-width: 769px) {
       .hero-sub-note {
-        padding-left: 6px;
-        font-size: 0.72rem;
+        padding-right: 6px;
+        padding-left: 0;
+        font-size: 0.84rem;
       }
     }
 
@@ -589,11 +630,12 @@
       }
     }
 
+    /* スマホ・PCとも中央アイコンをひと回り大きく調整 */
     .icon-circle {
-      width: min(76vw, 420px, 43vh);
-      height: min(76vw, 420px, 43vh);
+      width: min(84vw, 460px, 48vh);
+      height: min(84vw, 460px, 48vh);
       border-radius: 50%;
-      border: clamp(11px, 2.5vw, 15px) solid var(--neon-green);
+      border: clamp(12px, 2.6vw, 16px) solid var(--neon-green);
       box-shadow: none;
       background-color: #ffffff;
       overflow: hidden;
@@ -611,8 +653,8 @@
 
     @media (min-width: 769px) {
       .icon-circle {
-        width: min(560px, 58vh);
-        height: min(560px, 58vh);
+        width: min(630px, 65vh);
+        height: min(630px, 65vh);
         margin-bottom: -18px;
       }
     }
