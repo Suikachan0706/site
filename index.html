@@ -860,14 +860,13 @@
         0 6px 18px rgba(17, 19, 21, 0.18);
     }
 
-    /* 画像にある「• SNSアカウント •」の独立見出しバナー */
+    /* 独立見出しバナー（おすすめ動画・SNSアカウント） */
     .section-divider-banner {
       position: relative;
-      margin-top: 28px;
       width: 100%;
       height: 46px;
       border-radius: 14px;
-      background-color: rgba(255, 255, 255, 0.85);
+      background-color: rgba(255, 255, 255, 0.88);
       border: 1.5px solid rgba(17, 19, 21, 0.45);
       box-shadow: 0 6px 18px rgba(17, 19, 21, 0.12);
       display: flex;
@@ -879,6 +878,22 @@
       letter-spacing: 0.12em;
       color: var(--ink-dark);
       overflow: hidden;
+      scroll-margin-top: calc(var(--header-height) + 28px);
+    }
+
+    .videos-divider-banner {
+      margin-top: 28px;
+    }
+
+    /* 上のおすすめ動画カード群との間隔を広めに確保 */
+    .sns-divider-banner {
+      margin-top: 52px;
+    }
+
+    @media (min-width: 769px) {
+      .sns-divider-banner {
+        margin-top: 64px;
+      }
     }
 
     .section-divider-banner::before {
@@ -1001,7 +1016,7 @@
       max-width: 960px;
       margin: 0 auto;
       padding: 64px 20px 96px;
-      scroll-margin-top: calc(var(--header-height) + 16px);
+      scroll-margin-top: calc(var(--header-height) + 28px);
       user-select: text;
     }
 
@@ -1033,6 +1048,7 @@
       padding: 28px 24px;
       box-shadow: 0 8px 28px rgba(17, 19, 21, 0.08);
       overflow: hidden;
+      scroll-margin-top: calc(var(--header-height) + 28px);
     }
 
     @media (max-width: 768px) {
@@ -1116,7 +1132,6 @@
       padding: 0 3px;
     }
 
-    /* サクッと1行で読める説明文 */
     .section-text {
       font-size: 0.88rem;
       line-height: 1.6;
@@ -1332,12 +1347,7 @@
     }
 
     .independent-block {
-      margin-top: 16px;
-      scroll-margin-top: calc(var(--header-height) + 20px);
-    }
-
-    .videos-block {
-      margin-top: 28px;
+      margin-top: 14px;
     }
 
     .sns-single-list {
@@ -1487,8 +1497,8 @@
     <a href="#top">ホーム</a>
     <a href="#about" data-chapter-index="0">スイカ物語</a>
     <a href="#works" data-chapter-index="1">活動・作品</a>
-    <a href="#videos">おすすめ動画</a>
-    <a href="#links">SNSアカウント</a>
+    <a href="#videos-banner">おすすめ動画</a>
+    <a href="#links-banner">SNSアカウント</a>
   </nav>
 
   <section id="top" class="hero-section">
@@ -1550,13 +1560,13 @@
         </div>
 
         <div class="hero-action-row">
-          <a href="#videos" class="sns-plate">
+          <a href="#videos-banner" class="sns-plate">
             <span class="sns-plate-dot"></span>
             <span class="sns-plate-text">おすすめ動画</span>
             <span class="sns-plate-dot"></span>
           </a>
 
-          <a href="#links" class="sns-plate">
+          <a href="#links-banner" class="sns-plate">
             <span class="sns-plate-dot"></span>
             <span class="sns-plate-text">SNSアカウント</span>
             <span class="sns-plate-dot"></span>
@@ -1628,7 +1638,13 @@
       <button type="button" class="chapter-dot-btn" data-slide-index="1" aria-label="CHAPTER 02"></button>
     </div>
 
-    <section id="videos" class="section-block independent-block videos-block">
+    <div id="videos-banner" class="section-divider-banner videos-divider-banner">
+      <i></i>
+      <span>おすすめ動画</span>
+      <i></i>
+    </div>
+
+    <section id="videos" class="section-block independent-block">
       <div class="section-header">
         <span class="section-tag">PICKUP MOVIES</span>
         <span class="section-sub">YOUTUBE</span>
@@ -1638,7 +1654,7 @@
       <div class="yt-three-grid" id="yt-three-grid"></div>
     </section>
 
-    <div class="section-divider-banner" aria-hidden="true">
+    <div id="links-banner" class="section-divider-banner sns-divider-banner">
       <i></i>
       <span>SNSアカウント</span>
       <i></i>
